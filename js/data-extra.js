@@ -21,64 +21,49 @@
             skills: ["Deep Learning", "XAI", "Tabular Network", "Python", "Flask"]
         },
         {
-            title: "DiaResFormer-A Hybrid TabResNet-FTTransformer Framework for Explainable Diabetes Prediction in Women",
-            shortTitle: "DiaResFormer: Diabetes Prediction in Women",
-            status: "In Progress",
-            badge: "Current Work",
-            contribution: "Introduced DiaResFormer, a hybrid TabResNet–FTTransformer framework for explainable diabetes prediction using clinical tabular data, delivering strong cross-domain generalization with 99% accracy and XAI-driven interpretability.",
-            architecture: archFrom(portfolioData.research.journal, ['DiaResFormer'], 'https://i.postimg.cc/xC30JVs0/workflow.png'),
+            title: "DiaResFormer: An Explainable Hybrid TabResNet–FT-Transformer Framework for Type 2 Diabetes Detection Across Diverse Female Populations",
+            status: "Published",
+            badge: "Latest Work",
+            contribution: "Introduced DiaResFormer, a hybrid TabResNet–FTTransformer framework for explainable diabetes prediction using clinical tabular data, delivering strong cross-domain generalization with 98% accuracy and XAI-driven interpretability.",
+            architecture: archFrom(portfolioData.research.journal, ['DiaResFormer'], 'https://i.postimg.cc/NFC4MQNr/Dia-Res-Former.jpg'),
             skills: ["Hybrid Deep Learning", "XAI", "Tabular Network", "Python", "Flask"]
         },
         {
-            title: "BDRoadRisk: Analysis of Large-Scale GPS Traffic Accident Severity Dataset in a Big Data Environment",
+            title: "BDRoadRisk: A Scalable Framework for Traffic Accident Severity Data Generation and Predictive Modeling",
             shortTitle: "BDRoadRisk: Severity Detection",
-            status: "In Progress",
-            badge: "Current Work",
+            status: "Published",
+            badge: "Latest Work",
             contribution: "Deployed 10 million Parquet records to HDFS in Oracle VirtualBox and executed distributed queries through Apache Drill to predict accident severity using ML/DL on big data infrastructure.",
-            architecture: archFrom(portfolioData.research.conference, ['BDRoadRisk'], 'https://i.postimg.cc/pXf7FLcG/Fig-7.png'),
-            skills: ["Big Data", "HDFS", "Apache Drill", "Python", "ML","DL"]
+            architecture: archFrom(portfolioData.research.conference, ['BDRoadRisk'], 'https://i.postimg.cc/G2QKWFG3/proposed-system-architecture.png'),
+            skills: ["Big Data", "HDFS", "Apache Drill", "Python", "ML", "DL"]
         },
         {
-            title: "CreditTransAct: A Profile-Driven Credit Card Transaction Dataset for Scalable Fraud Detection in Big Data Settings",
+            title: "CreditTransAct: A Credit Card Fraud Data Generation Framework with Distributed Storage and Predictive Model Evaluation",
             shortTitle: "CreditTransAct: Fraud Detection",
-            status: "In Progress",
-            badge: "Current Work",
+            status: "Published",
+            badge: "Latest Work",
             contribution: "Deployed 15 million Parquet records to HDFS in Oracle VirtualBox and executed distributed queries through Trino & HiveQL to detect credit fraud using ML/DL models.",
-            architecture: archFrom(portfolioData.research.conference, ['CreditTransAct'], 'https://i.postimg.cc/CKCLrq71/ccfd.png'),
+            architecture: archFrom(portfolioData.research.conference, ['CreditTransAct'], 'https://i.postimg.cc/sDtY06qH/Credir-Trans-Act.png'),
             skills: ["Big Data", "HDFS", "Trino", "HiveQL", "Python", "ML", "DL"]
         }
     ];
 
-    // ── Conference papers — exact order in data.js ──
-    var CONF_META = [
-        { date: new Date('2025-06-10').getTime(), dateLabel: 'Jun 2025', citations: 3, status: 'Published'    }, // [1] PCOS
-        { date: new Date('2025-06-10').getTime(), dateLabel: 'Jun 2025', citations: 2, status: 'Published'    }, // [2] Parkinson's
-        { date: new Date('2025-04-01').getTime(), dateLabel: 'Apr 2025', citations: 5, status: 'Published'    }, // [3] Maternal-Fetal
-        { date: new Date('2024-11-04').getTime(), dateLabel: 'Nov 2024', citations: 6, status: 'Published'    }  // [4] Dyslexia
-    ];
-
-    (portfolioData.research.conference || []).forEach(function (paper, i) {
-        var meta = CONF_META[i];
-        if (meta) {
-            paper.date      = meta.date;
-            paper.dateLabel = meta.dateLabel;
-            paper.citations = meta.citations;
-            paper.status    = meta.status;
-        }
-    });
-
-    // ── Journal papers ──
-    (portfolioData.research.journal || []).forEach(function (p) {
-        if (p.status === 'Under Review') {
-            p.citations = 0;
-            p.date = 0;
-            p.dateLabel = '';
-        } else {
-        p.citations = 4;
-        p.date = new Date('2024-02-04').getTime();
-        p.dateLabel = 'Feb 2024';
-        p.status = 'Published';
-        }
+    // ── Normalise paper metadata ──
+    // Dates/citations/status now live inside each paper in data.js.
+    // This only converts 'YYYY-MM-DD' strings to timestamps so sorting works.
+    // It never overwrites citations, dateLabel or status.
+    ['journal', 'conference'].forEach(function (key) {
+        (portfolioData.research[key] || []).forEach(function (p) {
+            if (typeof p.date === 'string') {
+                var t = p.date ? new Date(p.date).getTime() : 0;
+                p.date = isNaN(t) ? 0 : t;
+            } else if (typeof p.date !== 'number') {
+                p.date = 0;
+            }
+            if (p.citations === undefined) p.citations = 0;
+            if (p.dateLabel === undefined) p.dateLabel = '';
+            if (!p.status) p.status = 'Published';
+        });
     });
 
 })();

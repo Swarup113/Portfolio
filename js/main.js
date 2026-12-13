@@ -782,6 +782,12 @@ var MOB_RESEARCH_PAGE = 2;
 
 function resPageSize() { return isMobile() ? MOB_RESEARCH_PAGE : RESEARCH_PAGE; }
 
+function paperTime(p) {
+    if (typeof p.date === 'number') return p.date;
+    var t = p.date ? new Date(p.date).getTime() : 0;
+    return isNaN(t) ? 0 : t;
+}
+
 function renderResearchFilters() {
     var row = document.getElementById('research-filter-row');
     if (!row) return;
@@ -819,7 +825,7 @@ function getPapers() {
         : (portfolioData.research.conference || []);
     var sorted = base.slice();
     if (currentResearchState.filter === 'cited') sorted.sort(function(a,b){ return (b.citations||0)-(a.citations||0); });
-    else if (currentResearchState.filter === 'latest') sorted.sort(function(a,b){ return (b.date||0)-(a.date||0); });
+    else if (currentResearchState.filter === 'latest') sorted.sort(function(a,b){ return paperTime(b)-paperTime(a); });
     return sorted;
 }
 
@@ -840,13 +846,14 @@ function renderResearch() {
             '<div class="card-content">' +
             '<h3 class="card-title">' + p.title + '</h3>' +
             '<p class="card-subtitle" style="font-size:0.78rem;line-height:1.4">' + (isJournal ? p.journal : p.conference) + '</p>' +
+            (p.publisher ? '<p style="font-size:0.72rem;' + ac + ';margin-bottom:0.2rem">Publisher: ' + p.publisher + '</p>' : '') +
             (!isJournal && p.location ? '<p style="font-size:0.72rem;' + ac + ';margin-bottom:0.2rem">' + p.location + '</p>' : '') +
             (p.dateLabel ? '<p style="font-size:0.72rem;' + ac + ';margin-bottom:0.35rem">Published: ' + p.dateLabel + '</p>' : '') +
             '<p class="card-description">' + p.summary + '</p>' +
             '<div style="margin-bottom:0.6rem;display:flex;align-items:center;gap:0.5rem;flex-wrap:wrap">' +
             '<span class="tag">' + p.status + '</span>' +
             (p.doi ? '<a href="' + p.doi + '" target="_blank" rel="noopener noreferrer" class="doi-btn" onclick="event.stopPropagation()">' + DOI_SVG + ' DOI</a>' : '') +
-            (p.citations !== undefined ? '<span class="tag cite-badge">' + CITE_SVG + ' Citations: ' + p.citations + '</span>' : '')+
+            (p.citations !== undefined ? '<span class="tag cite-badge">' + CITE_SVG + ' Citations: ' + p.citations + '</span>' : '') +
             '</div>' +
             '<div class="card-actions"><button class="btn btn-primary" style="font-size:0.75rem;padding:0.3rem 0.8rem" onclick="event.stopPropagation();openResearchModal(\'' + safeTitle + '\',\'' + currentResearchState.tab + '\')">' + ARROW_RIGHT_SVG + ' View Details</button></div>' +
             '</div></div>';
