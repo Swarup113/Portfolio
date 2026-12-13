@@ -846,9 +846,9 @@ function renderResearch() {
             '<div class="card-content">' +
             '<h3 class="card-title">' + p.title + '</h3>' +
             '<p class="card-subtitle" style="font-size:0.78rem;line-height:1.4">' + (isJournal ? p.journal : p.conference) + '</p>' +
-            (p.publisher ? '<p style="font-size:0.72rem;' + ac + ';margin-bottom:0.2rem">Publisher: ' + p.publisher + '</p>' : '') +
-            (!isJournal && p.location ? '<p style="font-size:0.72rem;' + ac + ';margin-bottom:0.2rem">' + p.location + '</p>' : '') +
-            (p.dateLabel ? '<p style="font-size:0.72rem;' + ac + ';margin-bottom:0.35rem">Published: ' + p.dateLabel + '</p>' : '') +
+            (p.publisher ? '<p class="paper-meta" style="font-size:0.72rem;' + ac + ';margin-bottom:0.2rem">Publisher: ' + p.publisher + '</p>' : '') +
+            (!isJournal && p.location ? '<p class="paper-meta" style="font-size:0.72rem;' + ac + ';margin-bottom:0.2rem">Location: ' + p.location + '</p>' : '') +
+            (p.dateLabel ? '<p class="paper-meta" style="font-size:0.72rem;' + ac + ';margin-bottom:0.35rem">Published: ' + p.dateLabel + '</p>' : '') +
             '<p class="card-description">' + p.summary + '</p>' +
             '<div style="margin-bottom:0.6rem;display:flex;align-items:center;gap:0.5rem;flex-wrap:wrap">' +
             '<span class="tag">' + p.status + '</span>' +
@@ -1004,6 +1004,7 @@ function renderDatasets() {
     renderDatasets();
 })();
 
+
 window.openResearchModal = function(title, tab) {
     var papers = tab === 'journal' ? portfolioData.research.journal : portfolioData.research.conference;
     var p = papers.find(function(paper) { return paper.title === title; });
@@ -1032,8 +1033,8 @@ window.openResearchModal = function(title, tab) {
         '<h3 class="card-title" style="font-size:' + (mob ? '1.1rem' : '1.35rem') + ';margin-bottom:' + (mob ? '0.65rem' : '1rem') + ';padding-right:2rem">' + p.shortTitle + '</h3>' +
         '<div style="width:100%;border-radius:0.5rem;overflow:hidden;margin-bottom:' + (mob ? '0.65rem' : '1rem') + ';background:#f5efe0">' +
         '<img src="' + p.architecture + '" alt="Architecture" style="width:100%;height:auto;object-fit:contain"></div>' +
-        '<p style="font-size:' + (mob ? '0.74rem' : '0.8rem') + ';' + ac + ';margin-bottom:0.35rem">' + (isJournal ? p.journal : p.conference) + '</p>' +
-        (p.dateLabel ? '<p style="font-size:' + (mob ? '0.74rem' : '0.8rem') + ';' + ac + ';margin-bottom:' + (mob ? '0.65rem' : '1rem') + '">Published: ' + p.dateLabel + '</p>' : '<br>') +
+        '<p class="paper-meta" style="font-size:' + (mob ? '0.74rem' : '0.8rem') + ';' + ac + ';margin-bottom:0.35rem">' + (isJournal ? p.journal : p.conference) + '</p>' +
+        (p.dateLabel ? '<p class="paper-meta" style="font-size:' + (mob ? '0.74rem' : '0.8rem') + ';' + ac + ';margin-bottom:' + (mob ? '0.65rem' : '1rem') + '">Published: ' + p.dateLabel + '</p>' : '<br>') +
         '<h4 class="card-title" style="font-size:' + (mob ? '0.85rem' : '0.95rem') + ';margin-bottom:0.4rem">Abstract</h4>' +
         '<p class="card-description" style="font-size:' + (mob ? '0.78rem' : '') + ';margin-bottom:' + (mob ? '0.75rem' : '1.25rem') + '">' + p.abstract + '</p>' +
         '<div style="' + actionsRowStyle + '">' +
@@ -1041,6 +1042,7 @@ window.openResearchModal = function(title, tab) {
         '</div>';
     openModal();
 };
+
 
 // ── Tools ──
 var toolState = { tab: 'languages', index: 0 };

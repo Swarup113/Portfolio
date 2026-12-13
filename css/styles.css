@@ -1224,6 +1224,18 @@ body.dark-theme .stat-number {
 body:not(.dark-theme) .stat-label { color: var(--light-text-secondary); }
 body.dark-theme       .stat-label { color: var(--dark-text-secondary); }
 
+/* ─── PAPER META: Publisher / Location / Published (light mode only) ─── */
+body:not(.dark-theme) .research-card .paper-meta,
+body:not(.dark-theme) .modal-content .paper-meta {
+    color: #7e90a8 !important;
+    opacity: 1 !important;
+}
+
+/* Modal only: bold venue + published lines */
+#modal-body .paper-meta {
+    font-weight: 550;
+}
+
 /* ─── CENTERING CAROUSELS ───────────────────────────────────────── */
 @media (min-width: 1025px) {
     .research-carousel.centered-few,.projects-carousel.centered-few,.certifications-carousel.centered-few { display: flex !important; flex-wrap: wrap; justify-content: center; gap: 1.4rem; }

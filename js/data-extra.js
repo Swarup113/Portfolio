@@ -48,10 +48,6 @@
         }
     ];
 
-    // ── Normalise paper metadata ──
-    // Dates/citations/status now live inside each paper in data.js.
-    // This only converts 'YYYY-MM-DD' strings to timestamps so sorting works.
-    // It never overwrites citations, dateLabel or status.
     ['journal', 'conference'].forEach(function (key) {
         (portfolioData.research[key] || []).forEach(function (p) {
             if (typeof p.date === 'string') {
