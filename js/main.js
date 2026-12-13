@@ -364,7 +364,7 @@ function renderExperience() {
     function highlight(text) {
         return text
             .replace(/99\.31%/g, "<strong class='highlight-text'>99.31%</strong>")
-            .replace(/5 peer-reviewed papers|5 papers/g, "<strong class='highlight-text'>5 papers</strong>")
+            .replace(/8 peer-reviewed articles|8 articles/g, "<strong class='highlight-text'>8 peer-reviewed articles</strong>")
             .replace(/IEEE/g, "<strong class='highlight-text'>IEEE</strong>")
             .replace(/\b(Q1|Q2|Q3)\b/g, "<strong class='highlight-text'>$1</strong>")
             .replace(/\b(clinical|GPS|EEG|vocal|textual)\b/g, "<strong class='highlight-text'>$1</strong>");

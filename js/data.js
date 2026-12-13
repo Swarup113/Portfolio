@@ -700,7 +700,7 @@ research: {
       achievements: [
         "Coursework – Successfully completed with strong academic standing.",
         "Research Articles – Multiple manuscripts currently under review.",
-        "Thesis – In progress and will be submitted to a Q1-indexed journal.",
+        "Thesis – In progress and will be submitted to a <strong>Q1 SCIE-indexed</strong> journal.",
       ],
       image:
         "https://upload.wikimedia.org/wikipedia/en/0/0e/CUET_Vector_Logo.svg",
@@ -710,8 +710,8 @@ research: {
       degree: "Bachelor of Science - BS, Computer Science and Engineering",
       duration: "Jan 2020 - March 2024",
       achievements: [
-        "Graduated with Distinction – Dean's List (8 times) and Vice Chancellor's List (4 times).",
-        "Thesis – Hybrid Deep Learning Model for Early Detection of Critical Health Conditions (Published in IJACSA).",
+        "Graduated with Distinction – Dean's List (<strong>8</strong> times) and Vice Chancellor's List (<strong>4</strong> times).",
+        "Thesis – A Deep Learning Hybrid Approach for Suicide Risk Detection Using Multiple Data Sources (Published in <strong>IJACSA</strong> | <strong>CS Q2</strong>).",
       ],
       image:
         "https://upload.wikimedia.org/wikipedia/commons/8/87/Seal_of_EDU.jpg",
@@ -868,14 +868,14 @@ research: {
       location: "Chattagram, Bangladesh",
       tags: [
         "Predictive Modeling",
-        "5+ Publications",
+        "8+ Publications",
         "ML/DL",
         "Healthcare AI",
       ],
       description: [
         "Designed and developed multiple ML/DL models in healthcare and clinical domains, achieving up to 99.31% accuracy.",
         "Conducted end-to-end research including literature review, methodology design, model development, and experimental evaluation.",
-        "Published 5 peer-reviewed papers (4 IEEE conferences, 1 Q3 journal), with additional Q1 (under review) and Q2 (in progress) manuscripts.",
+        "Published 8 peer-reviewed articles (<strong>1</strong> Q1 and <strong>1</strong> Q2 journal, <strong>6</strong> IEEE conferences), with additional Q1 (under review) and Q2 (in progress) manuscripts.",
         "Worked with multimodal datasets including clinical, GPS, EEG, vocal, and textual data.",
       ],
       scholarLink:
