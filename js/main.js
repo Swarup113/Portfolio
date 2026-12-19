@@ -398,7 +398,7 @@ function renderExperience() {
                         <p class="card-subtitle">${exp.company}</p>
                     </div>
                 </div>
-                <p style="font-size:0.8rem;${ac};display:flex;align-items:center;gap:0.35rem;margin-bottom:0.2rem">
+                <p class="meta-date" style="font-size:0.8rem;${ac};display:flex;align-items:center;gap:0.35rem;margin-bottom:0.2rem">
                     ${exp.date}
                 </p>
                 <p style="font-size:0.8rem;${ac};display:flex;align-items:center;gap:0.35rem;margin-bottom:0.6rem">
@@ -406,7 +406,7 @@ function renderExperience() {
                 </p>
                 ${
                     exp.description
-                        ? `<div style="display:flex;gap:0.4rem;flex-wrap:wrap;margin-bottom:0.6rem">
+                        ? `<div class="tl-tags" style="display:flex;gap:0.4rem;flex-wrap:wrap;margin-bottom:0.6rem">
                                ${(exp.tags || ['Predictive Modeling','5 Publications','ML/DL','Healthcare AI'])
                                    .map(t => `<span class="tag">${t}</span>`).join('')}
                            </div>`
@@ -668,7 +668,7 @@ function renderProjects() {
             '<div class="card-content">' +
             '<div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:0.4rem">' +
             '<h3 class="card-title" style="margin:0">' + p.title + '</h3>' +
-            '<span style="font-size:0.7rem;' + ac + ';white-space:nowrap;margin-left:0.4rem;flex-shrink:0">' + p.date + '</span></div>' +
+            '<span class="meta-date" style="font-size:0.7rem;' + ac + ';white-space:nowrap;margin-left:0.4rem;flex-shrink:0">' + p.date + '</span></div>' +
             '<p class="card-description">' + p.description + '</p>' +
             '<div class="card-tags">' + p.skills.map(function(s){ return '<span class="tag">' + s + '</span>'; }).join('') + '</div>' +
             '<div class="card-actions">' +
@@ -843,7 +843,7 @@ function renderResearch() {
             '<div class="card-image" style="height:8rem"><img src="' + p.architecture + '" alt="' + p.shortTitle + '" loading="lazy" style="width:100%;height:100%;object-fit:cover;object-position:top center"></div>' +
             '<div class="card-content">' +
             '<h3 class="card-title">' + p.title + '</h3>' +
-            '<p class="card-subtitle" style="font-size:0.78rem;line-height:1.4">' + (isJournal ? p.journal : p.conference) + '</p>' +
+            '<p class="card-subtitle paper-venue" style="font-size:0.78rem;line-height:1.4">' + (isJournal ? p.journal : p.conference) + '</p>' +
             (p.publisher ? '<p class="paper-meta" style="font-size:0.72rem;' + ac + ';margin-bottom:0.2rem">Publisher: ' + p.publisher + '</p>' : '') +
             (!isJournal && p.location ? '<p class="paper-meta" style="font-size:0.72rem;' + ac + ';margin-bottom:0.2rem">Location: ' + p.location + '</p>' : '') +
             (p.dateLabel ? '<p class="paper-meta" style="font-size:0.72rem;' + ac + ';margin-bottom:0.35rem">Published: ' + p.dateLabel + '</p>' : '') +
@@ -1091,7 +1091,7 @@ function renderEducation() {
     function itemHtml(edu) {
         var coursesHtml = '';
         if (edu.course && edu.course.length) {
-            coursesHtml = '<div class="card-tags" style="margin:0.5rem 0 0.75rem 0; gap:0.4rem; display:flex; flex-wrap:wrap;">' +
+            coursesHtml = '<div class="card-tags tl-tags" style="margin:0.5rem 0 0.75rem 0; gap:0.4rem; display:flex; flex-wrap:wrap;">' +
                 edu.course.map(function(c) {
                     return '<span class="tag" style="font-size:0.7rem;">' + c + '</span>';
                 }).join('') +
@@ -1105,9 +1105,9 @@ function renderEducation() {
             '<img src="' + edu.image + '" alt="' + edu.school + '" style="width:2.75rem;height:2.75rem;object-fit:contain;border-radius:0.25rem;flex-shrink:0;background:white;padding:2px" loading="lazy">' +
             '<div><h3 class="card-title" style="margin:0;font-size:1rem">' + edu.school + '</h3>' +
             '<p class="card-subtitle" style="margin:0;font-size:0.8rem">' + edu.degree + '</p>' +
-            '<p style="font-size:0.75rem;' + ac + '">' + edu.duration + '</p></div></div>' +
+            '<p class="meta-date" style="font-size:0.75rem;' + ac + '">' + edu.duration + '</p></div></div>' +
             coursesHtml +
-            (edu.achievements ? '<ul style="list-style:none;padding:0;margin:0">' + edu.achievements.map(function(a) {
+            (edu.achievements ? '<ul class="exp-desc" style="list-style:none;padding:0;margin:0">' + edu.achievements.map(function(a) {
                 return '<li style="display:flex;gap:0.4rem;font-size:0.8rem;margin-bottom:0.4rem;align-items:flex-start">' +
                     '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="' + (isDark ? '#b3a88f' : '#6f6a5a') + '" stroke-width="2" style="flex-shrink:0;margin-top:2px"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>' +
                     '<span class="card-description" style="margin:0">' + a + '</span></li>';
@@ -1577,7 +1577,7 @@ function renderWriting() {
     const box = document.createElement('article');
     box.className = 'featured';
     box.innerHTML = '<img src="' + paper.architecture + '" alt="" loading="lazy"><div><p>Latest publication · ' +
-        (paper.dateLabel || '') + '</p><h3>' + paper.title + '</h3><p>' + paper.journal +
+        (paper.dateLabel || '') + '</p><h3>' + paper.title + '</h3><p class="venue">' + paper.journal +
         '</p><button type="button" class="btn btn-primary">Read summary</button></div>';
     box.querySelector('button').addEventListener('click', () => openResearchModal(paper.title, 'journal'));
     stats.after(box);
@@ -1699,4 +1699,53 @@ function renderWriting() {
             queued = false;
         });
     }, { passive: true });
+})();
+
+/* ── Phones: shorter About, Research title, tap-to-expand cards, shorter datasets ── */
+(function () {
+    const mobile = () => window.innerWidth <= 768;
+
+    const about = document.querySelector('#about .about-text'), btn = document.getElementById('expand-research');
+    if (about && btn) {
+        const key = 'My research focuses on';
+        const node = [...about.childNodes].find(n => n.nodeType === 3 && n.textContent.includes(key));
+        if (node) {
+            const i = node.textContent.indexOf(key) + key.length, rest = node.textContent.slice(i);
+            node.textContent = node.textContent.slice(0, i);
+            const dots = document.createElement('span'), more = document.createElement('span');
+            dots.className = 'about-dots'; dots.textContent = '…';
+            more.className = 'about-more'; more.textContent = rest;
+            node.after(dots, more);
+            btn.addEventListener('click', () => about.classList.toggle('open'));
+        }
+    }
+
+    const title = document.querySelector('#research .section-title');
+    if (title) {
+        const full = title.textContent;
+        const apply = () => { const t = mobile() ? 'Research' : full; if (title.textContent !== t) title.textContent = t; };
+        apply(); addEventListener('resize', apply);
+    }
+
+    document.addEventListener('click', e => {
+        if (!mobile()) return;
+        const card = e.target.closest('.timeline-content');
+        if (card && !e.target.closest('a, button')) card.classList.toggle('open');
+        const desc = e.target.closest('.dataset-description');
+        if (desc) { desc.classList.toggle('open'); shorten(); }
+    });
+
+    function shorten() {
+        document.querySelectorAll('.dataset-description').forEach(p => {
+            if (!p.dataset.full) p.dataset.full = p.textContent;
+            const full = p.dataset.full;
+            let text = full;
+            const i = full.indexOf('. ');
+            if (mobile() && !p.classList.contains('open') && i > 0) text = full.slice(0, i + 1) + ' ' + full.slice(i + 2).split(' ').slice(0, 3).join(' ') + '…';
+            if (p.textContent !== text) p.textContent = text;
+        });
+    }
+    const ds = document.getElementById('datasets');
+    if (ds) new MutationObserver(shorten).observe(ds, { childList: true, subtree: true });
+    shorten(); addEventListener('resize', shorten);
 })();

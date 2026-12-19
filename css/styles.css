@@ -2205,7 +2205,10 @@ body.dark-theme .dataset-card .btn-secondary:hover svg { stroke: var(--dark-btn-
 :root body .tl-col { display: flex; flex-direction: column; gap: 1.5rem; min-width: 0; align-self: start; }
 :root body .timeline-item { display: flex; flex-direction: column; }
 :root body .timeline-item > .timeline-content { flex: 1; }
-:root body .timeline-item::before { display: none; }
+:root body .timeline-item::before {
+    display: block; width: 2px;
+    background: linear-gradient(180deg, var(--primary) 0, var(--primary) 40px, color-mix(in srgb, var(--primary) 50%, var(--ink)) 110px, var(--ink) 230px, var(--ink));
+}
 @media (min-width: 900px) {
     :root body .timeline { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; align-items: stretch; }
     :root body .timeline-item { margin: 0; }
@@ -2233,21 +2236,6 @@ body.dark-theme .dataset-card .btn-secondary:hover svg { stroke: var(--dark-btn-
 :root body .contact-link:hover { transform: translateX(4px); }
 :root body .footer-social a:hover, :root body .go-to-top:hover { transform: translateY(-3px); }
 :root body .carousel-btn:not(:disabled):active { transform: scale(.9); }
-
-/* Circuit traces and tiny neural clusters around the portrait */
-:root body #home { overflow: hidden; }
-.hero-circuit { position: absolute; left: 50%; top: 50%; width: 250%; height: 250%; max-width: none; transform: translate(-50%, -50%); pointer-events: none; overflow: visible; }
-.hero-circuit :is(.trace, .link) { fill: none; stroke: var(--ink); }
-.hero-circuit .trace { stroke-opacity: .36; stroke-width: 1.5; }
-.hero-circuit .link { stroke-opacity: .3; stroke-width: 1; }
-.hero-circuit .pulse { fill: none; stroke: var(--primary); stroke-width: 2.2; stroke-linecap: round; stroke-dasharray: 7 93; animation: flow 7s linear infinite; }
-.hero-circuit .pad { fill: var(--bg); stroke: var(--ink); stroke-opacity: .55; stroke-width: 1.5; }
-.hero-circuit .joint { fill: var(--primary); }
-.hero-circuit .neuron { fill: var(--primary); opacity: .75; animation: breathe 3.4s ease-in-out infinite; }
-@keyframes flow { from { stroke-dashoffset: 100; } to { stroke-dashoffset: 0; } }
-@keyframes breathe { 50% { opacity: .2; } }
-@media (min-width: 901px) { .hero-circuit .left-only { display: none; } }
-@media (prefers-reduced-motion: reduce) { .hero-circuit .pulse, .hero-circuit .neuron { animation: none; } }
 
 /* Entrance motion */
 .hero-text > * { animation: rise .7s ease backwards; }
@@ -2283,20 +2271,6 @@ body.dark-theme .dataset-card .btn-secondary:hover svg { stroke: var(--dark-btn-
 /* Phone navbar: same glass in both modes (overrides the old solid light bar) */
 :root body .mobile-nav-bar { background: color-mix(in srgb, var(--bg) 55%, transparent) !important; }
 
-/* Hero decoration: fade-in, trace draw-in, rotating orbits, left fade on desktop */
-.hero-circuit { animation: fade 1.2s ease .3s backwards; }
-.hero-circuit .trace { stroke-dasharray: 100; animation: draw 1.8s ease-out .4s backwards; }
-.hero-circuit .orbit-ring { fill: none; stroke: var(--ink); stroke-opacity: .42; stroke-width: 1.4; stroke-dasharray: 2 6; }
-.hero-circuit .spin { transform-box: view-box; transform-origin: 50% 50%; animation: spin 60s linear infinite; }
-.hero-circuit .spin.rev { animation-direction: reverse; }
-@keyframes draw { from { stroke-dashoffset: 100; } to { stroke-dashoffset: 0; } }
-@keyframes fade { from { opacity: 0; } }
-@keyframes spin { to { transform: rotate(360deg); } }
-@media (min-width: 901px) {
-    .hero-circuit.fade-left { -webkit-mask-image: linear-gradient(90deg, transparent 40%, #000 62%); mask-image: linear-gradient(90deg, transparent 40%, #000 62%); }
-}
-@media (prefers-reduced-motion: reduce) { .hero-circuit .spin { animation: none; } }
-
 /* More micro-animation: portrait entrance, cards arriving, scroll progress */
 :root body .image-wrapper { animation: pop .9s cubic-bezier(.2,.7,.2,1) .15s backwards; }
 @keyframes pop { from { opacity: 0; scale: .9; } }
@@ -2307,26 +2281,6 @@ body.dark-theme .dataset-card .btn-secondary:hover svg { stroke: var(--dark-btn-
 :root body :is(.hs-track > *):nth-child(n+4) { animation-delay: .15s; }
 :root body :is(.nav-item, .nav-dropdown-item, .tab-btn, .filter-btn, .btn-link) { transition: background .2s, color .2s, border-color .2s, transform .2s; }
 .scroll-progress { position: fixed; top: 0; left: 0; height: 3px; width: 100%; background: var(--primary); transform: scaleX(0); transform-origin: left; z-index: 3000; pointer-events: none; }
-
-/* Hero decoration: stronger lines on light backgrounds and on phones */
-.hero-circuit .star { fill: var(--ink); opacity: .6; }
-.hero-circuit .rd { fill: var(--primary); opacity: var(--o, .3); animation: sweep 8s linear infinite; }
-@keyframes sweep { 0% { opacity: 1; } 14% { opacity: var(--o, .3); } 100% { opacity: var(--o, .3); } }
-.hero-circuit .trace.faint { stroke-opacity: .12; }
-:root body:not(.dark-theme) .hero-circuit :is(.trace, .orbit-ring) { stroke-opacity: .6; }
-:root body:not(.dark-theme) .hero-circuit .trace.faint { stroke-opacity: .25; }
-:root body:not(.dark-theme) .hero-circuit .link { stroke-opacity: .5; }
-:root body:not(.dark-theme) .hero-circuit .pad { stroke-opacity: .9; }
-:root body:not(.dark-theme) .hero-circuit .star { opacity: .8; }
-:root body:not(.dark-theme) .hero-circuit .rd { --o: .42; }
-@media (max-width: 600px) {
-    .hero-circuit { width: 230%; height: 230%; }
-    .hero-circuit { -webkit-mask-image: linear-gradient(180deg, transparent 12%, #000 34%); mask-image: linear-gradient(180deg, transparent 12%, #000 34%); }
-    .hero-circuit :is(.trace, .link, .orbit-ring) { stroke-width: 2; stroke-opacity: .55; }
-    :root body:not(.dark-theme) .hero-circuit :is(.trace, .link, .orbit-ring) { stroke-opacity: .85; }
-    .hero-circuit .pulse { stroke-width: 3; }
-}
-@media (prefers-reduced-motion: reduce) { .hero-circuit .rd { animation: none; } }
 
 /* Loading screen */
 :root body .loading-screen > :is(.loading-progress, .loading-logo) { display: none; }
@@ -2339,3 +2293,47 @@ body.dark-theme .dataset-card .btn-secondary:hover svg { stroke: var(--dark-btn-
 .ld-bar { width: min(14rem, 60vw); height: 2px; background: var(--line); overflow: hidden; }
 .ld-bar span { display: block; height: 100%; background: var(--primary); transform: scaleX(0); transform-origin: left; animation: ldfill 1.1s cubic-bezier(.6, 0, .2, 1) forwards; }
 @keyframes ldfill { to { transform: scaleX(1); } }
+
+/* ═══ Accent details ═══ */
+:root body :is(.meta-date, .award-info .date, .activity-period) { color: var(--primary) !important; opacity: 1; }
+:root body :is(.dataset-icon, .award-header, .activity-title-icon, .contact-link) svg { color: var(--primary) !important; }
+:root body .contact-link svg { stroke: currentColor !important; }
+
+/* Timeline spine: orange fading into the theme colour */
+:root body .timeline-item::before {
+    display: block; width: 2px;
+    background: linear-gradient(180deg, var(--primary) 0, color-mix(in srgb, var(--primary) 35%, var(--ink)) 7%, color-mix(in srgb, var(--ink) 70%, transparent) 26%, color-mix(in srgb, var(--ink) 70%, transparent));
+}
+:root body .timeline-icon { background: var(--bg); border-color: var(--primary); }
+
+/* Phones: even left/right spacing for carousel cards */
+:root body .mob-cards-area { width: calc(100% + 20px); max-width: none; }
+
+/* Mobile-only compact layout */
+.about-dots { display: none; }
+@media (max-width: 768px) {
+    .about-dots { display: inline; }
+    .about-more { display: none; }
+    .about-text.open .about-more { display: inline; }
+    .about-text.open .about-dots { display: none; }
+
+    :root body .timeline-icon, :root body .timeline-item::before { display: none; }
+    :root body .timeline-item { padding-left: 0; }
+    :root body .dataset-description { cursor: pointer; }
+}
+
+/* Experience and education on phones: bullets and buttons stay visible, the pill tags open on tap */
+@media (max-width: 768px) {
+    :root body .timeline-content { position: relative; cursor: pointer; padding-bottom: 2.2rem; }
+    :root body .timeline-content:not(.open) .tl-tags { display: none !important; }
+    :root body .timeline-content::after {
+        content: ''; position: absolute; right: 1rem; bottom: .9rem; width: 8px; height: 8px;
+        border-right: 2px solid var(--primary); border-bottom: 2px solid var(--primary); transform: rotate(45deg); transition: transform .25s;
+    }
+    :root body .timeline-content.open::after { transform: rotate(-135deg); bottom: .65rem; }
+}
+
+/* Icons and venue lines in the primary colour, both modes */
+:root body :is(.dataset-icon, .award-header, .activity-title-icon, .contact-link) svg,
+:root body.dark-theme :is(.dataset-icon, .award-header, .activity-title-icon, .contact-link) svg { color: var(--primary) !important; stroke: currentColor !important; }
+:root body .paper-venue, :root body.dark-theme .paper-venue, .featured .venue { color: var(--primary) !important; }
