@@ -709,6 +709,16 @@ research: {
       school: "East Delta University",
       degree: "Bachelor of Science - BS, Computer Science and Engineering",
       duration: "Jan 2020 - March 2024",
+      course: [
+        "Machine Learning",
+        "Digital Image Processing",
+        "Data Mining",
+        "Algorithm",
+        "Big Data",
+        "Neural Network",
+        "Artificial Intelligence",
+        "Software Engineering",
+      ],
       achievements: [
         "Graduated with Distinction – Dean's List (<strong>8</strong> times) and Vice Chancellor's List (<strong>4</strong> times).",
         "Thesis – A Deep Learning Hybrid Approach for Suicide Risk Detection Using Multiple Data Sources (Published in <strong>IJACSA</strong> | <strong>CS Q2</strong>).",

@@ -83,20 +83,23 @@
 </head>
 <body>
     <div id="loading-screen" class="loading-screen">
-        <div class="loading-progress"></div>
-        <div class="loading-logo"></div>
+        <div class="ld-box">
+            <div class="ld-mark">SD<span>.</span></div>
+            <div class="ld-name">Swarup Dewanjee</div>
+            <div class="ld-bar"><span></span></div>
+        </div>
     </div>
 
     <div class="background-gradient"></div>
 
     <nav id="floating-nav" class="floating-nav">
         <div class="nav-logo-pc">
-            <img id="nav-logo-img" src="https://i.postimg.cc/s2jDJQQb/logo-light.png" alt="Swarup Dewanjee Logo">
+            <img id="nav-logo-img" src="https://i.postimg.cc/VkVCvTk0/light-logo.png" alt="Swarup Dewanjee Logo">
         </div>
         
         <div class="mobile-nav-bar">
             <div class="nav-logo-mobile">
-                <img id="nav-logo-img-mobile" src="https://i.postimg.cc/s2jDJQQb/logo-light.png" alt="Swarup Dewanjee Logo">
+                <img id="nav-logo-img-mobile" src="https://i.postimg.cc/VkVCvTk0/light-logo.png" alt="Swarup Dewanjee Logo">
             </div>
             <button class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Toggle navigation" aria-expanded="false">
                 <svg class="menu-icon" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
@@ -236,6 +239,7 @@
                         <div class="hero-subtitle">
                             <span id="typed-text"></span>
                         </div>
+                        <p class="hero-statement">Building trustworthy, explainable AI that supports clinical decisions in healthcare.</p>
                         <div class="hero-info">
                             <span class="info-item">
                                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -299,20 +303,29 @@
                                 </svg>
                             </a>
                         </div>
-    
-                    <div class="hero-buttons">
-                        <a href="https://drive.google.com/file/d/1LVpvbDBwSDjWsFs1AJFmcU4o3gZ2Buc-/view?usp=sharing" class="btn btn-primary"
-                            aria-label="Download Resume">
-                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
-                                <polyline points="7 10 12 15 17 10"></polyline>
-                                <line x1="12" y1="15" x2="12" y2="3"></line>
-                            </svg>
-                            <span>Download CV</span>
-                        </a>
+                        
+<div class="hero-buttons">
+    <a href="#research" class="btn btn-primary">
+        <span>View research</span>
+    </a>
+
+    <a href="https://drive.google.com/file/d/1JOYdIXSEMG6OpctmOnbaYxQ5nbEOeL10/view?usp=sharing"
+       class="btn btn-secondary"
+       target="_blank"
+       rel="noopener noreferrer"
+       aria-label="Download Resume">
+
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+            <polyline points="7 10 12 15 17 10"></polyline>
+            <line x1="12" y1="15" x2="12" y2="3"></line>
+        </svg>
+
+        <span>Download CV</span>
+    </a>
                     
                         <a href="mailto:dewanjee.swarup@gmail.com?subject=Inquiry%20About&body=Hello,%20Swarup,%20I%20would%20like%20to"
-                            id="contact-me-btn" class="btn btn-secondary" aria-label="Contact Me via Gmail"
+                            id="contact-me-btn" class="btn-link" aria-label="Contact Me via Gmail"
                             onclick="openGmailCompose(event)">
                             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                                 <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
@@ -540,16 +553,23 @@
                         </div>
                     </div>
                 </div>
-                <div class="download-resume">
-                    <a href="https://drive.google.com/file/d/1LVpvbDBwSDjWsFs1AJFmcU4o3gZ2Buc-/view?usp=sharing" rel="noopener noreferrer" class="btn btn-secondary">
-                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
-                            <polyline points="7 10 12 15 17 10"></polyline>
-                            <line x1="12" y1="15" x2="12" y2="3"></line>
-                        </svg>
-                        <span>Download CV</span>
-                    </a>
-                </div>
+                
+<div class="download-resume">
+    <a href="https://drive.google.com/file/d/1JOYdIXSEMG6OpctmOnbaYxQ5nbEOeL10/view?usp=sharing" target="_blank"
+        rel="noopener noreferrer" class="btn btn-secondary" download="Curriculum Vitae - Swarup Dewanjee.pdf">
+
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+            <polyline points="7 10 12 15 17 10"></polyline>
+            <line x1="12" y1="15" x2="12" y2="3"></line>
+        </svg>
+
+        <span>Download CV</span>
+    </a>
+</div>
+
+
+
             </div>
         </section>
 
@@ -806,7 +826,7 @@
 
         <section id="writing" class="section writing-section">
             <div class="container">
-                <h2 class="section-title">Tecnhnical Writing</h2>
+                <h2 class="section-title">Technical Writing</h2>
                 <div class="carousel-container">
                     <button class="carousel-btn prev" id="writing-prev">
                         <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">

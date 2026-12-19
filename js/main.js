@@ -37,8 +37,8 @@ function citeBadgeStyle() {
 
 // ── Theme + Logo switching ──
 function updateLogo(theme) {
-    var lightLogo = 'https://i.postimg.cc/52mHX1dt/light.png';
-    var darkLogo  = 'https://i.postimg.cc/qq0V6fdz/dark.png'; 
+    var lightLogo = 'https://i.postimg.cc/yNRyHBXM/logo.png';
+    var darkLogo  = 'https://i.postimg.cc/gJkjKHJM/logo-dark.png'; 
     var logoUrl = theme === 'dark' ? darkLogo : lightLogo;
     var logoImgPC = document.getElementById('nav-logo-img');
     var logoImgMobile = document.getElementById('nav-logo-img-mobile');
@@ -57,8 +57,6 @@ function updateProfileImage(theme) {
 (function initTheme() {
     var btn = document.getElementById('theme-toggle');
     var saved = localStorage.getItem('theme') || 'dark';
-    var saved = localStorage.getItem('theme') ||
-    (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
     applyTheme(saved);
     updateProfileImage(saved);
     updateLogo(saved);
@@ -1567,4 +1565,138 @@ function renderWriting() {
     btn.addEventListener('click', function() {
         renderWriting();
     });
+})();
+/* ── Featured publication: always the newest published journal ── */
+(function () {
+    const stats = document.querySelector('#research .research-stats');
+    if (!stats || typeof portfolioData === 'undefined') return;
+    const paper = (portfolioData.research.journal || [])
+        .filter(p => p.status === 'Published' && p.date)
+        .sort((x, y) => new Date(y.date) - new Date(x.date))[0];
+    if (!paper) return;
+    const box = document.createElement('article');
+    box.className = 'featured';
+    box.innerHTML = '<img src="' + paper.architecture + '" alt="" loading="lazy"><div><p>Latest publication · ' +
+        (paper.dateLabel || '') + '</p><h3>' + paper.title + '</h3><p>' + paper.journal +
+        '</p><button type="button" class="btn btn-primary">Read summary</button></div>';
+    box.querySelector('button').addEventListener('click', () => openResearchModal(paper.title, 'journal'));
+    stats.after(box);
+})();
+
+/* ── Arrow buttons for skills, awards and tools (desktop) ── */
+(function () {
+    [['#technical .skills-grid', 3], ['#personal .skills-grid', 3], ['.awards-grid', 3], ['#tools-content', 7]].forEach(([sel, per]) => {
+        const track = document.querySelector(sel);
+        if (!track) return;
+        track.classList.add('hs-track');
+        track.style.setProperty('--per', per);
+        const make = (svg, label) => { const b = document.createElement('button'); b.type = 'button'; b.className = 'carousel-btn'; b.setAttribute('aria-label', label); b.innerHTML = svg; return b; };
+        const prev = make(ARROW_LEFT_SVG, 'Previous'), next = make(ARROW_NEXT_SVG, 'Next');
+        const wrap = document.createElement('div');
+        wrap.className = 'hs-wrap';
+        track.before(wrap);
+        wrap.append(prev, track, next);
+        const update = () => {
+            const max = track.scrollWidth - track.clientWidth - 2;
+            wrap.classList.toggle('hs-fit', max <= 0);
+            prev.disabled = track.scrollLeft <= 2;
+            next.disabled = track.scrollLeft >= max;
+        };
+        const step = dir => {
+            const kids = track.children, delta = kids[per] ? kids[per].offsetLeft - kids[0].offsetLeft : track.clientWidth;
+            track.scrollBy({ left: dir * delta, behavior: 'smooth' });
+        };
+        prev.addEventListener('click', () => step(-1));
+        next.addEventListener('click', () => step(1));
+        track.addEventListener('scroll', update, { passive: true });
+        new ResizeObserver(update).observe(track);
+        new MutationObserver(() => { track.scrollLeft = 0; update(); }).observe(track, { childList: true });
+        document.addEventListener('click', () => setTimeout(update, 80));
+        update();
+    });
+})();
+
+/* ── Education: two cards per page with arrows (desktop) ── */
+(function () {
+    const box = document.getElementById('education-timeline');
+    if (!box) return;
+    const make = (svg, label) => { const b = document.createElement('button'); b.type = 'button'; b.className = 'carousel-btn'; b.setAttribute('aria-label', label); b.innerHTML = svg; return b; };
+    const prev = make(ARROW_LEFT_SVG, 'Previous'), next = make(ARROW_NEXT_SVG, 'Next');
+    const wrap = document.createElement('div');
+    wrap.className = 'hs-wrap';
+    box.before(wrap);
+    wrap.append(prev, box, next);
+    let idx = 0;
+    function apply() {
+        const items = [...box.querySelectorAll(':scope > .timeline-item')];
+        const desk = window.innerWidth > 768;
+        if (!items.length) return;
+        if (idx >= items.length) idx = 0;
+        items.forEach((el, i) => { el.hidden = desk && !(i >= idx && i < idx + 2); });
+        wrap.classList.toggle('hs-fit', !desk || items.length <= 2);
+        prev.disabled = idx <= 0;
+        next.disabled = idx + 2 >= items.length;
+    }
+    prev.addEventListener('click', () => { idx = Math.max(0, idx - 2); apply(); });
+    next.addEventListener('click', () => { idx += 2; apply(); });
+    new MutationObserver(apply).observe(box, { childList: true });
+    window.addEventListener('resize', apply);
+    apply();
+})();
+
+/* ── Experience: first two cards side by side, the rest stacked on the right ── */
+(function () {
+    const box = document.querySelector('#experience .timeline');
+    if (!box) return;
+    function group() {
+        if (window.innerWidth <= 768) return;
+        const items = [...box.querySelectorAll(':scope > .timeline-item')];
+        if (items.length < 4) return;
+        const col = document.createElement('div');
+        col.className = 'tl-col';
+        items.slice(3).forEach(el => col.append(el));
+        box.append(col);
+    }
+    new MutationObserver(group).observe(box, { childList: true });
+    group();
+})();
+
+/* ── Micro-animations: section lines draw in, numbers count up ── */
+(function () {
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return;
+    document.documentElement.classList.add('anim');
+    const seen = new IntersectionObserver(entries => entries.forEach(e => {
+        if (!e.isIntersecting) return;
+        seen.unobserve(e.target);
+        if (e.target.classList.contains('section-title')) { e.target.classList.add('in'); return; }
+        const m = e.target.dataset.final.match(/^([\d.,]+)(.*)$/);
+        const end = parseFloat(m[1].replace(/,/g, '')), dec = (m[1].split('.')[1] || '').length, t0 = performance.now();
+        (function tick(t) {
+            const k = Math.min((t - t0) / 1000, 1), v = end * (1 - Math.pow(1 - k, 3));
+            e.target.textContent = v.toFixed(dec) + m[2];
+            if (k < 1) requestAnimationFrame(tick); else e.target.textContent = e.target.dataset.final;
+        })(t0);
+    }), { threshold: 0.4 });
+    document.querySelectorAll('.section-title').forEach(el => seen.observe(el));
+    document.querySelectorAll('.stat-number').forEach(el => {
+        const text = el.textContent.trim();
+        if (/^[\d.,]+/.test(text)) { el.dataset.final = text; seen.observe(el); }
+    });
+})();
+
+/* ── Scroll progress line ── */
+(function () {
+    const bar = document.createElement('div');
+    bar.className = 'scroll-progress';
+    document.body.append(bar);
+    let queued = false;
+    addEventListener('scroll', () => {
+        if (queued) return;
+        queued = true;
+        requestAnimationFrame(() => {
+            const max = document.documentElement.scrollHeight - innerHeight;
+            bar.style.transform = 'scaleX(' + (max > 0 ? Math.min(scrollY / max, 1) : 0) + ')';
+            queued = false;
+        });
+    }, { passive: true });
 })();
