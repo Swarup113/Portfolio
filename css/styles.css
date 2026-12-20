@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Figtree:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,700;12..96,800&family=Figtree:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap');
 :root {
     /* Brand */
     --primary-500: #18181b;
@@ -64,14 +64,14 @@
 ::-webkit-scrollbar { width: 6px; }
 ::-webkit-scrollbar-track { background: transparent; }
 ::-webkit-scrollbar-thumb {
-    background: linear-gradient(180deg, #c0bfbb 0%, #8a8a92 100%);
+    background: linear-gradient(180deg, #ff4f1f 0%, #0a0a0a 100%);
     border-radius: var(--radius-pill);
 }
-::-webkit-scrollbar-thumb:hover { background: #6a6a74; }
+::-webkit-scrollbar-thumb:hover { background: linear-gradient(180deg, #ff4f1f 0%, #0a0a0a 100%); }
 body.dark-theme::-webkit-scrollbar-thumb {
-    background: linear-gradient(180deg, #2e2e36 0%, #4a4a55 100%);
+    background: linear-gradient(180deg, #ff4f1f 0%, #f6f6f3 100%);
 }
-body.dark-theme::-webkit-scrollbar-thumb:hover { background: #6a6a78; }
+body.dark-theme::-webkit-scrollbar-thumb:hover { background: linear-gradient(180deg, #ff4f1f 0%, #f6f6f3 100%); }
 
 /* ─── RESET ─────────────────────────────────────────────────────── */
 *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; overflow-anchor: none; }
@@ -2216,6 +2216,8 @@ body.dark-theme .dataset-card .btn-secondary:hover svg { stroke: var(--dark-btn-
 }
 :root body .tag { font-family: var(--font-body); font-weight: 600; font-size: .72rem; padding: .22rem .6rem; letter-spacing: 0; transition: border-color .2s, color .2s, transform .2s; }
 :root body .tag:hover { border-color: var(--primary); color: var(--primary); transform: translateY(-1px); }
+/* Light mode: filled pills (a shade darker than the card surface so they stay visible on cards) */
+:root body:not(.dark-theme) .tag { background: color-mix(in srgb, var(--ink) 7%, var(--surface)); }
 :root body .dataset-mini-stat { background: var(--bg); border: 1px solid color-mix(in srgb, var(--ink) 20%, transparent); border-radius: 10px; box-shadow: 0 1px 2px rgba(0,0,0,.06); }
 
 /* Featured publication */
@@ -2280,7 +2282,7 @@ body.dark-theme .dataset-card .btn-secondary:hover svg { stroke: var(--dark-btn-
 :root body :is(.hs-track > *):nth-child(3) { animation-delay: .1s; }
 :root body :is(.hs-track > *):nth-child(n+4) { animation-delay: .15s; }
 :root body :is(.nav-item, .nav-dropdown-item, .tab-btn, .filter-btn, .btn-link) { transition: background .2s, color .2s, border-color .2s, transform .2s; }
-.scroll-progress { position: fixed; top: 0; left: 0; height: 3px; width: 100%; background: var(--primary); transform: scaleX(0); transform-origin: left; z-index: 3000; pointer-events: none; }
+.scroll-progress { position: fixed; top: 0; left: 0; height: 3px; width: 100%; background: linear-gradient(90deg, var(--primary), var(--ink)); transform: scaleX(0); transform-origin: left; z-index: 3000; pointer-events: none; }
 
 /* Loading screen */
 :root body .loading-screen > :is(.loading-progress, .loading-logo) { display: none; }
@@ -2302,7 +2304,7 @@ body.dark-theme .dataset-card .btn-secondary:hover svg { stroke: var(--dark-btn-
 /* Timeline spine: orange fading into the theme colour */
 :root body .timeline-item::before {
     display: block; width: 2px;
-    background: linear-gradient(180deg, var(--primary) 0, color-mix(in srgb, var(--primary) 35%, var(--ink)) 7%, color-mix(in srgb, var(--ink) 70%, transparent) 26%, color-mix(in srgb, var(--ink) 70%, transparent));
+    background: linear-gradient(180deg, var(--primary) 0%, var(--ink) 100%);
 }
 :root body .timeline-icon { background: var(--bg); border-color: var(--primary); }
 
@@ -2359,15 +2361,40 @@ body.dark-theme .dataset-card .btn-secondary:hover svg { stroke: var(--dark-btn-
 
 /* ═══ About: short bio, interest pills and a facts strip ═══ */
 :root body .about-v2 { display: grid; gap: 1.75rem; padding: 1.75rem; }
-:root body .about-v2 .about-text { padding: 0; border: 0; margin: 0; font-size: 1.05rem; line-height: 1.7; color: var(--ink); }
+:root body .about-v2 .about-text { font: 400 1.15rem/1.7 var(--font-body); letter-spacing: 0; margin: 0; }
 .about-label, .about-facts dt { font: 500 .72rem var(--font-mono); letter-spacing: .12em; text-transform: uppercase; color: var(--primary); margin-bottom: .7rem; }
 .pill-row { display: flex; flex-wrap: wrap; gap: .5rem; }
 :root body .tag.interest { font-size: .82rem; padding: .35rem .8rem; }
-.about-facts { display: grid; gap: 1rem; margin-top: 1.5rem; padding-top: 1.25rem; border-top: 1px solid var(--line); }
+.about-facts { display: grid; gap: 1rem; margin-top: 2rem; }
 .about-facts dt { margin-bottom: .2rem; }
 .about-facts dd { color: var(--muted); font-size: .95rem; }
+:root body .about-facts dd a { color: inherit; font-weight: inherit; text-decoration: underline; text-decoration-color: var(--ink); text-decoration-thickness: 2px; text-underline-offset: 3px; transition: color .2s; }
+:root body .about-facts dd a:hover, :root body .about-facts dd a:focus-visible { color: var(--primary); }
 @media (min-width: 900px) {
     :root body .about-v2 { grid-template-columns: 1.15fr 1fr; gap: 3rem; padding: 2.25rem; align-items: start; }
     :root body .about-v2 .about-text { font: 500 1.45rem/1.5 var(--font-display); letter-spacing: -.01em; }
+    :root body.dark-theme .about-v2 .about-text { font-weight: 400; }
 }
 @media (max-width: 600px) { :root body .tag.interest { font-size: .74rem; padding: .28rem .65rem; } .pill-row { gap: .4rem; } }
+
+/* ═══ About: mobile expand arrow (same bare chevron, bottom-right, as the experience/education cards) ═══ */
+.about-toggle { display: none; }
+
+@media (max-width: 768px) {
+    :root body .about-v2 { gap: 0; padding-bottom: 2rem; }
+    :root body .about-toggle {
+        display: block; position: absolute; right: 0; bottom: 0;
+        width: 3.5rem; height: 2.8rem; margin: 0; padding: 0;
+        background: none; border: 0; border-radius: 0; cursor: pointer;
+        -webkit-tap-highlight-color: transparent;
+    }
+    .about-toggle::before {
+        content: ''; position: absolute; right: 1rem; bottom: .9rem; width: 8px; height: 8px;
+        border-right: 2px solid var(--primary); border-bottom: 2px solid var(--primary);
+        transform: rotate(45deg); transition: transform .25s;
+    }
+    .about-toggle[aria-expanded="true"]::before { transform: rotate(-135deg); bottom: .65rem; }
+
+    #research-content { display: none; }
+    #research-content.expanded { display: block; margin-top: 1.5rem; animation: cardIn .35s ease; }
+}

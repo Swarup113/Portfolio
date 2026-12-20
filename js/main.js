@@ -177,16 +177,17 @@ if (yearEl) yearEl.textContent = new Date().getFullYear();
     tick();
 })();
 
-// ── About Expand ──
+// ── About Expand (phones: bio first, arrow reveals interests, tools, publications) ──
 (function initAbout() {
     var btn = document.getElementById('expand-research');
     var content = document.getElementById('research-content');
     if (!btn || !content) return;
-    // ── FIX: more breathing room between the bio text and the expand arrow ──
-    btn.style.marginTop = '1.75rem';
-    btn.addEventListener('click', function() {
-        btn.classList.toggle('active');
-        content.classList.toggle('expanded');
+
+    btn.addEventListener('click', function () {
+        var open = !content.classList.contains('expanded');
+        content.classList.toggle('expanded', open);
+        btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        btn.setAttribute('aria-label', open ? 'Show less' : 'Show more');
     });
 })();
 
