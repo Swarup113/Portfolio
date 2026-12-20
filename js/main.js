@@ -37,8 +37,8 @@ function citeBadgeStyle() {
 
 // ── Theme + Logo switching ──
 function updateLogo(theme) {
-    var lightLogo = 'https://i.postimg.cc/yNRyHBXM/logo.png';
-    var darkLogo  = 'https://i.postimg.cc/gJkjKHJM/logo-dark.png'; 
+    var lightLogo = 'https://i.postimg.cc/52mHX1dt/light.png';
+    var darkLogo  = 'https://i.postimg.cc/qq0V6fdz/dark.png'; 
     var logoUrl = theme === 'dark' ? darkLogo : lightLogo;
     var logoImgPC = document.getElementById('nav-logo-img');
     var logoImgMobile = document.getElementById('nav-logo-img-mobile');
@@ -365,7 +365,7 @@ function renderExperience() {
             .replace(/8 peer-reviewed articles|8 articles/g, "<strong class='highlight-text'>8 peer-reviewed articles</strong>")
             .replace(/IEEE/g, "<strong class='highlight-text'>IEEE</strong>")
             .replace(/\b(Q1|Q2|Q3)\b/g, "<strong class='highlight-text'>$1</strong>")
-            .replace(/\b(clinical|GPS|EEG|vocal|textual)\b/g, "<strong class='highlight-text'>$1</strong>");
+            .replace(/\b(clinical|GPS|EEG|audio|textual)\b/g, "<strong class='highlight-text'>$1</strong>");
     }
 
     function itemHtml(exp, i) {
@@ -1578,7 +1578,7 @@ function renderWriting() {
     box.className = 'featured';
     box.innerHTML = '<img src="' + paper.architecture + '" alt="" loading="lazy"><div><p>Latest publication · ' +
         (paper.dateLabel || '') + '</p><h3>' + paper.title + '</h3><p class="venue">' + paper.journal +
-        '</p><button type="button" class="btn btn-primary">Read summary</button></div>';
+        '</p><button type="button" class="btn btn-primary"><svg width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z\"></path><polyline points=\"14 2 14 8 20 8\"></polyline><line x1=\"8\" y1=\"13\" x2=\"16\" y2=\"13\"></line><line x1=\"8\" y1=\"17\" x2=\"14\" y2=\"17\"></line></svg> Read summary</button></div>';
     box.querySelector('button').addEventListener('click', () => openResearchModal(paper.title, 'journal'));
     stats.after(box);
 })();
@@ -1705,27 +1705,10 @@ function renderWriting() {
 (function () {
     const mobile = () => window.innerWidth <= 768;
 
-    const about = document.querySelector('#about .about-text'), btn = document.getElementById('expand-research');
-    if (about && btn) {
-        const key = 'My research focuses on';
-        const node = [...about.childNodes].find(n => n.nodeType === 3 && n.textContent.includes(key));
-        if (node) {
-            const i = node.textContent.indexOf(key) + key.length, rest = node.textContent.slice(i);
-            node.textContent = node.textContent.slice(0, i);
-            const dots = document.createElement('span'), more = document.createElement('span');
-            dots.className = 'about-dots'; dots.textContent = '…';
-            more.className = 'about-more'; more.textContent = rest;
-            node.after(dots, more);
-            btn.addEventListener('click', () => about.classList.toggle('open'));
-        }
-    }
-
-    const title = document.querySelector('#research .section-title');
-    if (title) {
-        const full = title.textContent;
-        const apply = () => { const t = mobile() ? 'Research' : full; if (title.textContent !== t) title.textContent = t; };
-        apply(); addEventListener('resize', apply);
-    }
+    const short = { 'About Me': 'About', 'Research Publications': 'Research', 'Tools & Technologies': 'Tools & Tech', 'Technical Writing': 'Writing', 'Awards & Honors': 'Awards', 'Leadership & Activities': 'Leadership', 'Get in Touch': 'Contact' };
+    const titles = [...document.querySelectorAll('.section-title')].map(el => ({ el, full: el.textContent.trim() }));
+    const applyTitles = () => titles.forEach(({ el, full }) => { const t = mobile() && short[full] ? short[full] : full; if (el.textContent !== t) el.textContent = t; });
+    applyTitles(); addEventListener('resize', applyTitles);
 
     document.addEventListener('click', e => {
         if (!mobile()) return;

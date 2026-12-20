@@ -331,9 +331,9 @@ research: {
         journal: "Diagnostics | JCR Q1",
         publisher: "MDPI",
         summary:
-          "Introduced DiaResFormer, a hybrid TabResNet–FTTransformer framework for explainable diabetes prediction using clinical tabular data, with 98% accuracy.",
+          "Introduced DiaResFormer, a hybrid TabResNet–FT-Transformer framework for explainable diabetes prediction using clinical tabular data, with 98% accuracy.",
         abstract:
-          "This paper presents DiaResFormer, a hybrid TabResNet–FTTransformer framework designed for explainable diabetes prediction using clinical tabular data collected from three distinct sources. The proposed framework achieved up to 99% accuracy while demonstrating strong performance in cross-domain testing and external validation across diverse populations. The proposed model was further deployed as an explainable web-based clinical decision support system for practical diabetes risk assessment.",
+          "This paper presents DiaResFormer, a hybrid TabResNet–FT-Transformer framework designed for explainable diabetes prediction using clinical tabular data collected from three distinct sources. The proposed framework achieved up to 99% accuracy while demonstrating strong performance in cross-domain testing and external validation across diverse populations. The proposed model was further deployed as an explainable web-based clinical decision support system for practical diabetes risk assessment.",
         status: "Published",
         date: "2026-12-10",      
         dateLabel: "Dec 2026",  
@@ -692,10 +692,10 @@ research: {
         "Advanced Machine Learning",
         "Computer Vision",
         "Natural Language Processing",
-        "Bio-Informatics",
+        "Bioinformatics",
         "Big Data",
         "Cryptography and Networking Security",
-        "Research Methedology",
+        "Research Methodology",
       ],
       achievements: [
         "Coursework – Successfully completed with strong academic standing.",
@@ -875,7 +875,7 @@ research: {
       title: "Machine Learning & AI Researcher",
       company: "Independent Researcher",
       date: "Jan 2024 - Present",
-      location: "Chattagram, Bangladesh",
+      location: "Chattogram, Bangladesh",
       tags: [
         "Predictive Modeling",
         "8+ Publications",
@@ -885,8 +885,8 @@ research: {
       description: [
         "Designed and developed multiple ML/DL models in healthcare and clinical domains, achieving up to 99.31% accuracy.",
         "Conducted end-to-end research including literature review, methodology design, model development, and experimental evaluation.",
-        "Published 8 peer-reviewed articles (<strong>1</strong> Q1 and <strong>1</strong> Q2 journal, <strong>6</strong> IEEE conferences), with additional Q1 (under review) and Q2 (in progress) manuscripts.",
-        "Worked with multimodal datasets including clinical, GPS, EEG, vocal, and textual data.",
+        "Published 8 peer-reviewed articles: <strong>1</strong> Q1, <strong>1</strong> Q2 journal article, and <strong>6</strong> IEEE conference papers, with additional Q1 manuscripts under review and Q2 manuscripts in preparation.",
+        "Worked with multimodal datasets encompassing clinical, GPS, EEG, audio, and textual data.",
       ],
       scholarLink:
         "https://scholar.google.com/citations?user=nlgsBIIAAAAJ&hl=en",
@@ -905,7 +905,7 @@ research: {
         "XAI Transparency",
       ],
       description: [
-        "Specialized in AI healthcare writing, focusing on reliability, interpretability, and real-world risk.",
+        "Specialized in healthcare AI writing, focusing on reliability, interpretability, and real-world risk.",
         "Authored and published articles on LLM hallucinations, confidence calibration, and XAI in healthcare.",
         "Synthesized research into high-impact narratives; contributed to major Medium AI publications.",
         "Translated complex AI concepts into concise, actionable insights.",
@@ -929,7 +929,7 @@ research: {
       description: [
         "Edited and curated technical content on AI systems, data engineering, cloud data platforms, and distributed architectures.",
         "Reviewed articles for technical accuracy, content quality, and audience engagement before publication.",
-        "Contributed editorial guidance on topics including ML/Dl, AI agents, Snowflake, Apache Iceberg, and Big Data.",
+        "Contributed editorial guidance on topics including ML/DL, AI agents, Snowflake, Apache Iceberg, and Big Data.",
         "Helped maintain publication quality standards for a growing data engineering readership.",
       ],
       mediumLink: "https://medium.com/towards-data-engineering",
@@ -1001,7 +1001,7 @@ research: {
       records: "10M",
       features: 23,
       classCount: 3,
-      classLabels: ["No_Acc 75%", "Minor 17%", "Major 8%"],
+      classLabels: ["No_Accident 75%", "Minor 17%", "Major 8%"],
       formats: ["Parquet", "CSV"],
       tags: ["Traffic Safety", "Accident Severity", "Big Data", "Synthetic GPS", "ITS"],
       applications: [

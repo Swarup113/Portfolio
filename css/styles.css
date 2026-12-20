@@ -2337,3 +2337,37 @@ body.dark-theme .dataset-card .btn-secondary:hover svg { stroke: var(--dark-btn-
 :root body :is(.dataset-icon, .award-header, .activity-title-icon, .contact-link) svg,
 :root body.dark-theme :is(.dataset-icon, .award-header, .activity-title-icon, .contact-link) svg { color: var(--primary) !important; stroke: currentColor !important; }
 :root body .paper-venue, :root body.dark-theme .paper-venue, .featured .venue { color: var(--primary) !important; }
+
+/* Experience and education on desktop: the bullet list uses the full card width; the buttons stay top-right beside the title */
+@media (min-width: 769px) {
+    :root body .timeline-content:has(.exp-actions) > *:not(.exp-actions):not(.exp-header) { grid-column: 1 / -1; }
+}
+
+/* ═══ Primary buttons: one consistent rule set for every section ═══
+   Light: orange fill, black text, black icon  →  hover: no fill, orange outline, orange text + icon
+   Dark:  orange fill, black text, black icon  →  hover: no fill, orange outline, orange text + icon
+   (the :not(#_) part just makes these rules win over older per-section rules) */
+:root body .btn-primary svg:not(#_) { color: var(--on-primary) !important; }
+:root body .btn-primary:hover, :root body.dark-theme .btn-primary:hover { background: transparent !important; border-color: var(--primary) !important; color: var(--primary) !important; }
+:root body .btn-primary:hover svg:not(#_) { color: var(--primary) !important; }
+:root body .btn-primary svg[fill="currentColor"]:not(#_), :root body .btn-primary svg.icon-fill-current:not(#_) { fill: currentColor !important; }
+:root body .btn-primary svg[stroke="currentColor"]:not(#_) { stroke: currentColor !important; }
+:root body .btn-primary svg[fill="none"]:not(#_) { fill: none !important; }
+
+/* Phones: the timeline no longer reserves a gutter for the icons, so cards sit evenly between the page margins */
+@media (max-width: 768px) { :root body .timeline { padding-left: 0; } }
+
+/* ═══ About: short bio, interest pills and a facts strip ═══ */
+:root body .about-v2 { display: grid; gap: 1.75rem; padding: 1.75rem; }
+:root body .about-v2 .about-text { padding: 0; border: 0; margin: 0; font-size: 1.05rem; line-height: 1.7; color: var(--ink); }
+.about-label, .about-facts dt { font: 500 .72rem var(--font-mono); letter-spacing: .12em; text-transform: uppercase; color: var(--primary); margin-bottom: .7rem; }
+.pill-row { display: flex; flex-wrap: wrap; gap: .5rem; }
+:root body .tag.interest { font-size: .82rem; padding: .35rem .8rem; }
+.about-facts { display: grid; gap: 1rem; margin-top: 1.5rem; padding-top: 1.25rem; border-top: 1px solid var(--line); }
+.about-facts dt { margin-bottom: .2rem; }
+.about-facts dd { color: var(--muted); font-size: .95rem; }
+@media (min-width: 900px) {
+    :root body .about-v2 { grid-template-columns: 1.15fr 1fr; gap: 3rem; padding: 2.25rem; align-items: start; }
+    :root body .about-v2 .about-text { font: 500 1.45rem/1.5 var(--font-display); letter-spacing: -.01em; }
+}
+@media (max-width: 600px) { :root body .tag.interest { font-size: .74rem; padding: .28rem .65rem; } .pill-row { gap: .4rem; } }

@@ -24,7 +24,7 @@
             title: "DiaResFormer: An Explainable Hybrid TabResNet–FT-Transformer Framework for Type 2 Diabetes Detection Across Diverse Female Populations",
             status: "Published",
             badge: "Latest Work",
-            contribution: "Introduced DiaResFormer, a hybrid TabResNet–FTTransformer framework for explainable diabetes prediction using clinical tabular data, delivering strong cross-domain generalization with 98% accuracy and XAI-driven interpretability.",
+            contribution: "Introduced DiaResFormer, a hybrid TabResNet–FT-Transformer framework for explainable diabetes prediction using clinical tabular data, delivering strong cross-domain generalization with 98% accuracy and XAI-driven interpretability.",
             architecture: archFrom(portfolioData.research.journal, ['DiaResFormer'], 'https://i.postimg.cc/NFC4MQNr/Dia-Res-Former.jpg'),
             skills: ["Hybrid Deep Learning", "XAI", "Tabular Network", "Python", "Flask"]
         },
