@@ -496,7 +496,7 @@ research: {
       },
 
       {
-        title: "ML & Deep Learning",
+        title: "Machine & Deep Learning",
         desc: "TensorFlow, Keras, CNN, RNN, Neural Networks, Scikit-learn",
       },
 
