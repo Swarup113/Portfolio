@@ -64,14 +64,16 @@
 ::-webkit-scrollbar { width: 6px; }
 ::-webkit-scrollbar-track { background: transparent; }
 ::-webkit-scrollbar-thumb {
-    background: linear-gradient(180deg, #ff4f1f 0%, #0a0a0a 100%);
+    background: #000;
     border-radius: var(--radius-pill);
 }
-::-webkit-scrollbar-thumb:hover { background: linear-gradient(180deg, #ff4f1f 0%, #0a0a0a 100%); }
+::-webkit-scrollbar-thumb:hover { background: #000; }
+html:has(body.dark-theme)::-webkit-scrollbar-thumb,
 body.dark-theme::-webkit-scrollbar-thumb {
-    background: linear-gradient(180deg, #ff4f1f 0%, #f6f6f3 100%);
+    background: #fff;
 }
-body.dark-theme::-webkit-scrollbar-thumb:hover { background: linear-gradient(180deg, #ff4f1f 0%, #f6f6f3 100%); }
+html:has(body.dark-theme)::-webkit-scrollbar-thumb:hover,
+body.dark-theme::-webkit-scrollbar-thumb:hover { background: #fff; }
 
 /* ─── RESET ─────────────────────────────────────────────────────── */
 *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; overflow-anchor: none; }
@@ -2193,7 +2195,7 @@ body.dark-theme .dataset-card .btn-secondary:hover svg { stroke: var(--dark-btn-
     .hs-wrap > .carousel-btn { display: flex; }
     .hs-wrap.hs-fit > .carousel-btn { visibility: hidden; }
     .hs-wrap > :not(.carousel-btn) { flex: 1; min-width: 0; }
-    :root body .hs-track { display: flex; flex-wrap: nowrap; justify-content: flex-start; gap: 1rem; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; padding: 12px 2px; margin: -12px -2px; }
+    :root body .hs-track { display: flex; flex-wrap: nowrap; justify-content: flex-start; gap: 1rem; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; padding: 12px 8px; margin: -12px -8px; scroll-padding-inline: 8px; }
     .hs-track::-webkit-scrollbar { display: none; }
     :root body .hs-track > * { scroll-snap-align: start; }
     :root body .hs-track > * { flex: 0 0 calc((100% - (var(--per, 3) - 1) * 1rem) / var(--per, 3)); min-width: 0; }
@@ -2282,7 +2284,7 @@ body.dark-theme .dataset-card .btn-secondary:hover svg { stroke: var(--dark-btn-
 :root body :is(.hs-track > *):nth-child(3) { animation-delay: .1s; }
 :root body :is(.hs-track > *):nth-child(n+4) { animation-delay: .15s; }
 :root body :is(.nav-item, .nav-dropdown-item, .tab-btn, .filter-btn, .btn-link) { transition: background .2s, color .2s, border-color .2s, transform .2s; }
-.scroll-progress { position: fixed; top: 0; left: 0; height: 3px; width: 100%; background: linear-gradient(90deg, var(--primary), var(--ink)); transform: scaleX(0); transform-origin: left; z-index: 3000; pointer-events: none; }
+.scroll-progress { position: fixed; top: 0; left: 0; height: 3px; width: 100%; background: var(--primary); transform: scaleX(0); transform-origin: left; z-index: 3000; pointer-events: none; }
 
 /* Loading screen */
 :root body .loading-screen > :is(.loading-progress, .loading-logo) { display: none; }
