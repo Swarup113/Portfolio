@@ -37,8 +37,8 @@ function citeBadgeStyle() {
 
 // ── Theme + Logo switching ──
 function updateLogo(theme) {
-    var lightLogo = 'https://i.postimg.cc/52mHX1dt/light.png';
-    var darkLogo  = 'https://i.postimg.cc/qq0V6fdz/dark.png'; 
+    var lightLogo = 'https://i.postimg.cc/V6GbF4WT/logo.png';
+    var darkLogo  = 'https://i.postimg.cc/wjXyr9kq/logo-dark.png'; 
     var logoUrl = theme === 'dark' ? darkLogo : lightLogo;
     var logoImgPC = document.getElementById('nav-logo-img');
     var logoImgMobile = document.getElementById('nav-logo-img-mobile');
