@@ -62,7 +62,6 @@ function updateProfileImage(theme) {
     updateLogo(saved);
     if (btn) btn.addEventListener('click', function() {
         var next = document.body.classList.contains('dark-theme') ? 'light' : 'dark';
-        // ── FIX: save scroll position and suppress lockAndRender scrolling ──
         var savedScrollY = window.scrollY;
         isThemeToggling = true;
         applyTheme(next);

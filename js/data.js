@@ -752,7 +752,7 @@ research: {
     {
       category: "Best Technical Paper Presentation",
       institution: "IEEE Bangladesh Section (IEEE BDS)",
-      date: "2024",
+      date: "Dec 2024",
       description:
         "Awarded for outstanding technical paper presentation at an IEEE conference",
     },

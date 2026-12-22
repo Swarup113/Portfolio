@@ -2444,3 +2444,8 @@ body.dark-theme .dataset-card .btn-secondary:hover svg { stroke: var(--dark-btn-
     background: var(--primary);
     color: var(--on-primary);
 }
+
+:root body:not(.dark-theme) :is(.nav-item, .nav-dropdown-item):is(:hover, .active-nav) svg {
+    color: var(--on-primary) !important;
+    stroke: var(--on-primary) !important;
+}
