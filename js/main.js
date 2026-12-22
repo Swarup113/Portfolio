@@ -69,7 +69,6 @@ function updateProfileImage(theme) {
         localStorage.setItem('theme', next);
         updateProfileImage(next);
         updateLogo(next);
-        // Re-render sections that depend on theme-based inline styles
         renderSkills('technical');
         renderSkills('personal');
         renderExperience();
@@ -81,7 +80,6 @@ function updateProfileImage(theme) {
         renderCerts();
         renderDatasets();
         renderTools(toolState.tab);
-        // Restore scroll position on mobile and reset flag
         requestAnimationFrame(function() {
             if (isMobile()) { window.scrollTo(0, savedScrollY); }
             isThemeToggling = false;
@@ -177,7 +175,6 @@ if (yearEl) yearEl.textContent = new Date().getFullYear();
     tick();
 })();
 
-// ── About Expand (phones: bio first, arrow reveals interests, tools, publications) ──
 (function initAbout() {
     var btn = document.getElementById('expand-research');
     var content = document.getElementById('research-content');
@@ -194,11 +191,9 @@ if (yearEl) yearEl.textContent = new Date().getFullYear();
 // ── Mobile helper ──
 function isMobile() { return window.innerWidth <= 768; }
 
-// ── FIX: flag to suppress lockAndRender scroll during theme toggle ──
 var isThemeToggling = false;
 
 function lockAndRender(container, renderFn) {
-    // ── FIX: skip scroll logic entirely when toggling theme ──
     if (!container || !isMobile() || isThemeToggling) { renderFn(); return; }
     renderFn();
     
@@ -290,7 +285,7 @@ var SKILLS_TECH_ICONS  = [
 var SKILLS_PERSONAL_ICONS = [
   // Results-Oriented
   '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>',
-  // Attention to Detail (bullseye)
+  // Attention to Detail
   '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><circle cx="12" cy="12" r="6"></circle><circle cx="12" cy="12" r="2"></circle></svg>',
   // Time Management
   '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>',
@@ -553,24 +548,20 @@ var LIVE_SVG        = '<svg width="13" height="13" viewBox="0 0 24 24" fill="non
 var DOI_SVG         = '<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg>';
 
 // ── Mobile carousel bubble indicators ──
-// Builds N bubbles (N = number of swipe "batches"). Active bubble = bigger + full color,
-// others = smaller + dimmed. When there are many bubbles, ones further from the
-// current page progressively shrink (like modern app pagination dots).
 function buildBubbles(totalItems, page, currentIndex) {
     var totalPages = Math.ceil(totalItems / page);
     if (totalPages <= 1) return '';
     var currentPage = Math.min(totalPages - 1, Math.max(0, Math.floor(currentIndex / page)));
 
     var isDark = document.body.classList.contains('dark-theme');
-    // Light mode: ink dot, dimmed down to a warm muted tone when inactive.
-    // Dark mode: parchment dot, dimmed down to a muted warm tone when inactive.
+
     var rgb = isDark ? '246,240,223' : '28,26,23';
     var inactiveOpacity = isDark ? 0.38 : 0.28;
 
     var SIZE_ACTIVE = '0.56rem';
-    var SIZE_NEAR    = '0.42rem'; // distance 1 from active
-    var SIZE_FAR     = '0.3rem';  // distance 2
-    var SIZE_FARTHEST= '0.2rem';  // distance 3+
+    var SIZE_NEAR    = '0.42rem'; 
+    var SIZE_FAR     = '0.3rem';  
+    var SIZE_FARTHEST= '0.2rem';  
 
     var dots = '';
     for (var i = 0; i < totalPages; i++) {
@@ -587,7 +578,6 @@ function buildBubbles(totalItems, page, currentIndex) {
     return '<div class="carousel-bubbles" style="display:flex;justify-content:center;align-items:center;gap:0.1rem;margin-top:0.6rem;">' + dots + '</div>';
 }
 
-// Wires up click-to-jump on bubbles rendered inside `container`.
 function attachBubbleNav(container, page, stateObj, renderFn) {
     if (!container) return;
     container.querySelectorAll('.carousel-bubble').forEach(function(bubble) {
@@ -725,7 +715,7 @@ function renderHighlights() {
         return '<div class="research-card" style="cursor:pointer" onclick="openHighlightModal(' + absIdx + ')">' +
             '<div style="position:relative">' +
             '<div class="card-image" style="height:8rem"><img src="' + h.architecture + '" alt="' + (h.shortTitle||h.title) + '" loading="lazy" style="width:100%;height:100%;object-fit:cover;object-position:top center"></div>' +
-            '<span class="highlight-badge">' + h.badge + '</span></div>' +
+            '<span class="highlight-badge" style="color:#0a0a0a">' + h.badge + '</span></div>' +
             '<div class="card-content">' +
             '<h3 class="card-title">' + h.title + '</h3>' +
             '<p class="card-description">' + h.contribution + '</p>' +
@@ -828,6 +818,13 @@ function getPapers() {
     return sorted;
 }
 
+function authorBadgeHtml(p) {
+    if (!p.author) return '';
+    var style = 'color:#0a0a0a';
+    if (p.author !== 'First Author') style = 'color:var(--primary);background:#fff;border:1px solid var(--primary)';
+    return '<span class="highlight-badge" style="' + style + '">' + p.author + '</span>';
+}
+
 function renderResearch() {
     var container = document.getElementById('research-carousel');
     if (!container) return;
@@ -841,7 +838,9 @@ function renderResearch() {
     function cardHtml(p) {
         var safeTitle = p.title.replace(/'/g, "\\'");
         return '<div class="research-card" style="cursor:pointer" onclick="openResearchModal(\'' + safeTitle + '\',\'' + currentResearchState.tab + '\')">' +
+            '<div style="position:relative">' +
             '<div class="card-image" style="height:8rem"><img src="' + p.architecture + '" alt="' + p.shortTitle + '" loading="lazy" style="width:100%;height:100%;object-fit:cover;object-position:top center"></div>' +
+            authorBadgeHtml(p) + '</div>' +
             '<div class="card-content">' +
             '<h3 class="card-title">' + p.title + '</h3>' +
             '<p class="card-subtitle paper-venue" style="font-size:0.78rem;line-height:1.4">' + (isJournal ? p.journal : p.conference) + '</p>' +
@@ -1030,8 +1029,9 @@ window.openResearchModal = function(title, tab) {
 
     document.getElementById('modal-body').innerHTML =
         '<h3 class="card-title" style="font-size:' + (mob ? '1.1rem' : '1.35rem') + ';margin-bottom:' + (mob ? '0.65rem' : '1rem') + ';padding-right:2rem">' + p.shortTitle + '</h3>' +
-        '<div style="width:100%;border-radius:0.5rem;overflow:hidden;margin-bottom:' + (mob ? '0.65rem' : '1rem') + ';background:#f5efe0">' +
-        '<img src="' + p.architecture + '" alt="Architecture" style="width:100%;height:auto;object-fit:contain"></div>' +
+        '<div style="position:relative;width:100%;border-radius:0.5rem;overflow:hidden;margin-bottom:' + (mob ? '0.65rem' : '1rem') + ';background:#f5efe0">' +
+        '<img src="' + p.architecture + '" alt="Architecture" style="display:block;width:100%;height:auto;object-fit:contain">' +
+        authorBadgeHtml(p) + '</div>' +
         '<p class="paper-meta" style="font-size:' + (mob ? '0.74rem' : '0.8rem') + ';' + ac + ';margin-bottom:0.35rem">' + (isJournal ? p.journal : p.conference) + '</p>' +
         (p.dateLabel ? '<p class="paper-meta" style="font-size:' + (mob ? '0.74rem' : '0.8rem') + ';' + ac + ';margin-bottom:' + (mob ? '0.65rem' : '1rem') + '">Published: ' + p.dateLabel + '</p>' : '<br>') +
         '<h4 class="card-title" style="font-size:' + (mob ? '0.85rem' : '0.95rem') + ';margin-bottom:0.4rem">Abstract</h4>' +
@@ -1041,7 +1041,6 @@ window.openResearchModal = function(title, tab) {
         '</div>';
     openModal();
 };
-
 
 // ── Tools ──
 var toolState = { tab: 'languages', index: 0 };
@@ -1324,7 +1323,6 @@ function inferTopicBadge(tags) {
     return tags[0];
 }
 
-// Updated Fallback with a dummy image to match layout
 var MEDIUM_FALLBACK = [
     {
         title: 'Beyond the Black Box: Is Explainable AI Enough for Medical Diagnosis?',
@@ -1393,7 +1391,6 @@ function renderWriting() {
         var badge = inferTopicBadge(tags);
         var pubName = inferPublication(a);
         
-        // Image Container: Matches Research/Projects styling (height:8rem, object-fit:cover)
         var imageHtml = a.image 
             ? '<div class="card-image" style="height:8rem"><img src="' + a.image + '" alt="' + a.title + '" loading="lazy" style="width:100%;height:100%;object-fit:cover;object-position:top center"></div>' 
             : '';
@@ -1508,7 +1505,6 @@ function renderWriting() {
                     var tmp = document.createElement('div');
                     tmp.innerHTML = item.description || '';
 
-                    // --- IMAGE EXTRACTION LOGIC ---
                     var imgEl = tmp.querySelector('img');
                     var imageUrl = imgEl ? imgEl.src : '';
 
@@ -1567,7 +1563,7 @@ function renderWriting() {
         renderWriting();
     });
 })();
-/* ── Featured publication: always the newest published journal ── */
+/* ── Featured publication ── */
 (function () {
     const stats = document.querySelector('#research .research-stats');
     if (!stats || typeof portfolioData === 'undefined') return;
@@ -1617,7 +1613,7 @@ function renderWriting() {
     });
 })();
 
-/* ── Education: two cards per page with arrows (desktop) ── */
+/* ── Education ── */
 (function () {
     const box = document.getElementById('education-timeline');
     if (!box) return;
@@ -1645,7 +1641,7 @@ function renderWriting() {
     apply();
 })();
 
-/* ── Experience: first two cards side by side, the rest stacked on the right ── */
+/* ── Experience ── */
 (function () {
     const box = document.querySelector('#experience .timeline');
     if (!box) return;
@@ -1662,7 +1658,7 @@ function renderWriting() {
     group();
 })();
 
-/* ── Micro-animations: section lines draw in, numbers count up ── */
+/* ── Micro-animations ── */
 (function () {
     if (matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return;
     document.documentElement.classList.add('anim');
@@ -1702,7 +1698,7 @@ function renderWriting() {
     }, { passive: true });
 })();
 
-/* ── Phones: shorter About, Research title, tap-to-expand cards, shorter datasets ── */
+/* ── Phones ── */
 (function () {
     const mobile = () => window.innerWidth <= 768;
 

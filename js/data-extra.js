@@ -1,6 +1,6 @@
 (function () {
 
-    // ── Helper: pull architecture image from a paper in any array ──
+    // ── Helpery ──
     function archFrom(arr, keywords, fallback) {
         var paper = (arr || []).find(function (p) {
             var t = (p.title || '').toLowerCase();
@@ -22,6 +22,7 @@
         },
         {
             title: "DiaResFormer: An Explainable Hybrid TabResNet–FT-Transformer Framework for Type 2 Diabetes Detection Across Diverse Female Populations",
+            shortTitle: "DiaResFormer:  Type 2 Diabetes Prediction in Women",
             status: "Published",
             badge: "Latest Work",
             contribution: "Introduced DiaResFormer, a hybrid TabResNet–FT-Transformer framework for explainable diabetes prediction using clinical tabular data, delivering strong cross-domain generalization with 98% accuracy and XAI-driven interpretability.",

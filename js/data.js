@@ -310,8 +310,9 @@ research: {
         title:
           "NeuroTab: An XAI-Integrated Neurological Tabular Network for Classifying Primary Headache Disorders",
         shortTitle: "NeuroTab: Primary Headache Classifier",
-        journal: "Applied Intelligence | Under Review",
-        publisher: "Springer", 
+        journal: "Biomedical Signal Processing and Control | Under Review",
+        author: "First Author", 
+        publisher: "Elsevier",
         summary:
           "Proposed NeuroTab for automated headache disorder diagnosis using clinical tabular data, attaining up to 99.31% accuracy.",
         abstract:
@@ -326,9 +327,10 @@ research: {
       {
         title:
           "DiaResFormer: An Explainable Hybrid TabResNet–FT-Transformer Framework for Type 2 Diabetes Detection Across Diverse Female Populations",
-        shortTitle: "DiaResFormer: Diabetes Prediction in Women",
+        shortTitle: "DiaResFormer: Type 2 Diabetes Prediction in Women",
         doi: "https://doi.org/10.3390/diagnostics16244218",
         journal: "Diagnostics | JCR Q1",
+        author: "First Author", 
         publisher: "MDPI",
         summary:
           "Introduced DiaResFormer, a hybrid TabResNet–FT-Transformer framework for explainable diabetes prediction using clinical tabular data, with 98% accuracy.",
@@ -346,11 +348,10 @@ research: {
           "Analyzing Multiple Data Sources for Suicide Risk Detection: A Deep Learning Hybrid Approach",
         shortTitle: "Suicidal Ideation Risk Detection System",
         doi: "https://dx.doi.org/10.14569/IJACSA.2024.0150270",
-        journal:
-          "International Journal of Advanced Computer Science and Applications (IJACSA) | CS Q2",
+        journal: "International Journal of Advanced Computer Science and Applications (IJACSA) | CS Q2",
+        author: "Second Author", 
         publisher: "The Science and Information (SAI) Organization",
-        summary:
-          "Conducted sentiment analysis on multiple textual data, achieving over 93% accuracy across both datasets.",
+        summary: "Conducted sentiment analysis on multiple textual data, achieving over 93% accuracy across both datasets.",
         abstract:
           "This research presents a deep learning hybrid approach for suicide risk detection by analyzing multiple data sources and combines various textual data sources for improved risk assessment accuracy.",
         status: "Published",
@@ -361,7 +362,7 @@ research: {
         architecture: "https://i.postimg.cc/ZKmSWHZ1/sys-archi-Photoroom.png",
       },
     ],
-    // Conference shown RIGHT (second tab)
+    // Conference
     conference: [
       {
         title:
@@ -370,7 +371,8 @@ research: {
         doi: "https://ieeexplore.ieee.org/document/11747566",
         conference:
           "10th International Conference on I-SMAC (IoT in Social, Mobile, Analytics and Cloud)",
-        publisher: "IEEE",
+        author: "First Author",
+        publisher: "IEEE", 
         location: "Kirtipur, Nepal",
         summary:
           "Evaluated machine learning models to predict accident severity from GPS data in a big data environment, achieving over 92% accuracy.",
@@ -391,6 +393,7 @@ research: {
         doi: "https://ieeexplore.ieee.org/document/11747227",
         conference:
           "10th International Conference on I-SMAC (IoT in Social, Mobile, Analytics and Cloud)",
+        author: "Second Author", 
         publisher: "IEEE",
         location: "Kirtipur, Nepal",
         summary:
@@ -411,6 +414,7 @@ research: {
         doi: "https://doi.org/10.1109/ICCIT64611.2024.11022529",
         conference:
           "27th International Conference on Computer and Information Technology (ICCIT)",
+        author: "First Author", 
         publisher: "IEEE",
         location: "Cox's Bazar, Bangladesh",
         summary:
@@ -431,6 +435,7 @@ research: {
         doi: "https://doi.org/10.1109/ICCIT64611.2024.11021796",
         conference:
           "27th International Conference on Computer and Information Technology (ICCIT)",
+        author: "Second Author", 
         publisher: "IEEE",
         location: "Cox's Bazar, Bangladesh",
         summary:
@@ -451,6 +456,7 @@ research: {
         doi: "https://doi.org/10.1109/ICISET62123.2024.10939599",
         conference:
           "4th International Conference on Innovations in Science, Engineering and Technology (ICISET)",
+        author: "Second Author", 
         publisher: "IEEE",
         location: "Chattogram, Bangladesh",
         summary:
@@ -471,6 +477,7 @@ research: {
         doi: "https://ieeexplore.ieee.org/document/10724337",
         conference:
           "15th International Conference on Computing Communication and Networking Technologies (ICCCNT)",
+        author: "First Author", 
         publisher: "IEEE",
         location: "Kamand, India",
         summary:
