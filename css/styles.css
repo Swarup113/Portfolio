@@ -2449,3 +2449,92 @@ body.dark-theme .dataset-card .btn-secondary:hover svg { stroke: var(--dark-btn-
     color: var(--on-primary) !important;
     stroke: var(--on-primary) !important;
 }
+
+/* ===== Style update: paste at the very END of your original stylesheet ===== */
+:root { --card-r: 24px; --spring: cubic-bezier(.34,1.45,.5,1); }
+
+/* ---------- Rounded containers ---------- */
+:root body :is(.project-card, .research-card, .cert-card, .skill-card, .stat-card, .tool-card, .award-card,
+    .writing-card, .dataset-card, .timeline-content, .activity-card, .about-content, .contact-info,
+    .contact-form-wrapper, .highlight-card, .research-item, .research-summary, .featured, .modal-content) {
+    border-radius: var(--card-r);
+}
+
+/* ---------- About: two containers (text + info) ---------- */
+:root body .about-v2, :root body .about-v2:is(:hover, :focus-within) {
+    background: none; border: 0; box-shadow: none; padding: 0; gap: 1rem;
+    transform: none; overflow: visible;
+}
+:root body .about-v2 > :not(button) {
+    background: var(--surface); border: 1px solid var(--line); border-radius: var(--card-r);
+    padding: 1.75rem; margin: 0; min-width: 0; transition: border-color .25s, box-shadow .25s;
+}
+:root body .about-v2 > :not(button):hover { border-color: var(--primary); box-shadow: 0 0 0 1px var(--primary); }
+@media (min-width: 900px) { :root body .about-v2 { align-items: stretch; } }
+@media (max-width: 768px) {
+    :root body .about-v2 > :not(button) { padding: 1.25rem 1.25rem 2.5rem; }
+    :root body .about-v2 > #research-content.expanded { margin-top: 0; }
+}
+
+/* ---------- Contact: small details box, larger form box ---------- */
+@media (min-width: 769px) {
+    :root body .contact-grid { grid-template-columns: 2fr 3fr; }
+}
+
+/* ---------- Sun/moon switch ---------- */
+:root body .theme-toggle {
+    width: 4.25rem; height: 2.25rem; padding: 0; border-radius: 999px;
+    background: var(--surface); border: 1px solid var(--line);
+    box-shadow: inset 0 3px 7px rgba(0,0,0,.22), 0 6px 18px -10px rgba(0,0,0,.5);
+    transition: opacity .3s, transform .3s var(--spring);
+}
+:root body .theme-toggle:hover { transform: translateY(-1px); }
+:root body .theme-toggle:active { transform: scale(.94); }
+:root body .theme-toggle.hidden { transform: scale(.5); }
+.theme-toggle::before {
+    content: ''; position: absolute; top: 3px; left: 3px;
+    width: calc(2.25rem - 8px); height: calc(2.25rem - 8px); border-radius: 50%;
+    background: var(--primary);
+    box-shadow: inset 0 2px 2px rgba(255,255,255,.45), inset 0 -3px 4px rgba(0,0,0,.22), 0 3px 7px rgba(0,0,0,.3);
+    transition: translate .45s var(--spring), width .2s;
+}
+.theme-toggle:active::before { width: 2rem; }
+body.dark-theme .theme-toggle::before { translate: 2rem 0; }
+body.dark-theme .theme-toggle:active::before { translate: 1.75rem 0; }
+:root body .theme-toggle > :is(.sun-icon, .moon-icon) {
+    display: block; position: absolute; top: calc(50% - 8px); left: calc(1.125rem - 9px);
+    width: 16px; height: 16px; color: #0a0a0a;
+    transition: translate .45s var(--spring), transform .45s var(--spring), opacity .25s;
+}
+:root body .theme-toggle > .sun-icon, :root body .theme-toggle:hover > .sun-icon { opacity: 1; transform: none; }
+:root body .theme-toggle > .moon-icon, :root body .theme-toggle:hover > .moon-icon { opacity: 0; transform: rotate(-120deg) scale(.3); }
+:root body.dark-theme .theme-toggle > :is(.sun-icon, .moon-icon) { translate: 2rem 0; }
+:root body.dark-theme .theme-toggle > .sun-icon { opacity: 0; transform: rotate(120deg) scale(.3); }
+:root body.dark-theme .theme-toggle > .moon-icon { opacity: 1; transform: none; }
+@media (max-width: 900px) {
+    :root body .theme-toggle { top: calc(env(safe-area-inset-top, 0px) + .9rem); }
+}
+
+/* Peek toward the other mode on hover */
+@media (hover: hover) {
+    body:not(.dark-theme) .theme-toggle:hover:not(:active)::before { translate: .2rem 0; }
+    body.dark-theme .theme-toggle:hover:not(:active)::before { translate: 1.8rem 0; }
+    :root body:not(.dark-theme) .theme-toggle:hover:not(:active) > :is(.sun-icon, .moon-icon) { translate: .2rem 0; }
+    :root body.dark-theme .theme-toggle:hover:not(:active) > :is(.sun-icon, .moon-icon) { translate: 1.8rem 0; }
+}
+
+/* ---------- Go to top: same look as the carousel arrows ---------- */
+:root body .go-to-top {
+    width: 3rem; height: 3rem; padding: 0; border-radius: 50%;
+    display: grid; place-items: center;
+    background: var(--surface); border: 1px solid var(--line); box-shadow: none;
+}
+:root body .go-to-top svg { width: 20px; height: 20px; }
+:root body .go-to-top svg, :root body.dark-theme .go-to-top svg { color: var(--ink) !important; stroke: currentColor !important; }
+@media (hover: hover) {
+    :root body .go-to-top:hover { background: var(--primary); border-color: var(--primary); }
+    :root body .go-to-top:hover svg, :root body.dark-theme .go-to-top:hover svg { color: #0a0a0a !important; }
+}
+@media (max-width: 600px) {
+    :root body .go-to-top { right: 1rem; bottom: calc(1rem + env(safe-area-inset-bottom, 0px)); }
+}
