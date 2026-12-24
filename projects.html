@@ -219,6 +219,80 @@
             .btn { font-size: .8rem; padding: .42rem .9rem; }
         }
         @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; } }
+    /* ===== UI update ===== */
+:root { --card-r: 24px; --spring: cubic-bezier(.34,1.45,.5,1); }
+
+/* ---------- Rounded cards ---------- */
+.project-card, .no-results { border-radius: var(--card-r); }
+.card-content { padding: 1.1rem 1.25rem 1.2rem; }
+
+/* ---------- Pill navbar ---------- */
+.nav-menu, .nav-item, .mobile-menu-btn { border-radius: 999px; }@media (max-width: 900px) {
+    .floating-nav { padding-top: env(safe-area-inset-top, 0px); }
+    .mobile-nav-bar {
+        margin: .6rem .75rem 0; padding: .45rem .6rem; border-radius: 999px;
+        border: 1px solid color-mix(in srgb, var(--ink) 18%, transparent);
+    }
+    .nav-menu { right: .75rem; margin-top: .4rem; border-radius: var(--card-r); }
+}
+
+/* ---------- Sun/moon switch ---------- */
+:root body .theme-toggle {
+    width: 4.25rem; height: 2.25rem; padding: 0; border-radius: 999px;
+    background: var(--surface); border: 1px solid var(--line);
+    box-shadow: inset 0 3px 7px rgba(0,0,0,.22), 0 6px 18px -10px rgba(0,0,0,.5);
+    transition: opacity .3s, transform .3s var(--spring);
+}
+:root body .theme-toggle:hover { transform: translateY(-1px); }
+:root body .theme-toggle:active { transform: scale(.94); }
+:root body .theme-toggle.scroll-hidden { opacity: 0; transform: scale(.5); }
+.theme-toggle::before {
+    content: ''; position: absolute; top: 3px; left: 3px;
+    width: calc(2.25rem - 8px); height: calc(2.25rem - 8px); border-radius: 50%;
+    background: var(--primary);
+    box-shadow: inset 0 2px 2px rgba(255,255,255,.45), inset 0 -3px 4px rgba(0,0,0,.22), 0 3px 7px rgba(0,0,0,.3);
+    transition: translate .45s var(--spring), width .2s;
+}
+.theme-toggle:active::before { width: 2rem; }
+body.dark-theme .theme-toggle::before { translate: 2rem 0; }
+body.dark-theme .theme-toggle:active::before { translate: 1.75rem 0; }
+:root body .theme-toggle > :is(.sun-icon, .moon-icon) {
+    display: block; position: absolute; top: calc(50% - 8px); left: calc(1.125rem - 9px);
+    width: 16px; height: 16px; color: #0a0a0a;
+    transition: translate .45s var(--spring), transform .45s var(--spring), opacity .25s;
+}
+:root body .theme-toggle > .sun-icon, :root body .theme-toggle:hover > .sun-icon { opacity: 1; transform: none; }
+:root body .theme-toggle > .moon-icon, :root body .theme-toggle:hover > .moon-icon { opacity: 0; transform: rotate(-120deg) scale(.3); }
+:root body.dark-theme .theme-toggle > :is(.sun-icon, .moon-icon) { translate: 2rem 0; }
+:root body.dark-theme .theme-toggle > .sun-icon { opacity: 0; transform: rotate(120deg) scale(.3); }
+:root body.dark-theme .theme-toggle > .moon-icon { opacity: 1; transform: none; }
+@media (max-width: 900px) {
+    :root body .theme-toggle { top: calc(env(safe-area-inset-top, 0px) + 1.28rem); right: 1.35rem; }
+}
+
+/* Peek toward the other mode on hover */
+@media (hover: hover) {
+    body:not(.dark-theme) .theme-toggle:hover:not(:active)::before { translate: .2rem 0; }
+    body.dark-theme .theme-toggle:hover:not(:active)::before { translate: 1.8rem 0; }
+    :root body:not(.dark-theme) .theme-toggle:hover:not(:active) > :is(.sun-icon, .moon-icon) { translate: .2rem 0; }
+    :root body.dark-theme .theme-toggle:hover:not(:active) > :is(.sun-icon, .moon-icon) { translate: 1.8rem 0; }
+}
+
+/* ---------- Go to top ---------- */
+:root body .go-to-top {
+    width: 3rem; height: 3rem; padding: 0; border-radius: 50%;
+    display: grid; place-items: center;
+    background: var(--surface); border: 1px solid var(--line); box-shadow: none; color: var(--ink);
+    transition: transform .35s var(--ease), opacity .3s, background-color .2s, border-color .2s, color .2s;
+}
+:root body .go-to-top.visible:hover { transform: none; }
+.go-to-top svg { width: 20px; height: 20px; }
+@media (hover: hover) {
+    :root body .go-to-top:hover { background: var(--primary); border-color: var(--primary); color: #0a0a0a; }
+}
+@media (max-width: 600px) {
+    :root body .go-to-top { right: 1rem; bottom: calc(1rem + env(safe-area-inset-bottom, 0px)); }
+}
     </style>
 </head>
 <body>
