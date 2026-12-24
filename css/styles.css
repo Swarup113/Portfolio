@@ -2511,8 +2511,23 @@ body.dark-theme .theme-toggle:active::before { translate: 1.75rem 0; }
 :root body.dark-theme .theme-toggle > :is(.sun-icon, .moon-icon) { translate: 2rem 0; }
 :root body.dark-theme .theme-toggle > .sun-icon { opacity: 0; transform: rotate(120deg) scale(.3); }
 :root body.dark-theme .theme-toggle > .moon-icon { opacity: 1; transform: none; }
+/* ---------- Mobile pill navbar: logo, menu, toggle ---------- */
 @media (max-width: 900px) {
-    :root body .theme-toggle { top: calc(env(safe-area-inset-top, 0px) + .9rem); }
+    :root body .floating-nav { padding-top: env(safe-area-inset-top, 0px) !important; }
+    :root body .mobile-nav-bar {
+        width: calc(100% - 1.5rem) !important;
+        margin: .6rem .75rem 0;
+        padding: .45rem .6rem !important;
+        border-radius: 999px;
+    }
+    :root body .nav-logo-mobile { justify-self: start; padding-left: .4rem; }
+    :root body .mobile-menu-btn { border-radius: 999px; }
+    :root body .nav-menu { right: .75rem; margin-top: .4rem; border-radius: 24px; }
+    :root body .nav-menu .nav-item { border-radius: 999px; }
+    :root body .theme-toggle {
+        top: calc(env(safe-area-inset-top, 0px) + 1.27rem);
+        right: 1.35rem;
+    }
 }
 
 /* Peek toward the other mode on hover */
