@@ -59,17 +59,36 @@
         }
         .floating-nav.scroll-hidden { transform: translateX(-50%) translateY(-200%); opacity: 0; pointer-events: none; }
 
-        .nav-back-pc, .nav-back-mobile {
-            display: flex; align-items: center; gap: .35rem; text-decoration: none; white-space: nowrap;
-            font-size: .8rem; font-weight: 700; color: var(--ink); border-radius: 8px;
-            border: 2px solid var(--ink); background: color-mix(in srgb, var(--bg) 55%, transparent);
+        /* Logo (PC + mobile) */
+        .nav-logo { display: flex; align-items: center; flex-shrink: 0; border-radius: 8px; transition: transform .25s var(--ease); }
+        .nav-logo img { display: block; height: 36px; width: auto; }
+        .nav-logo:hover { transform: scale(1.06); }
+
+        /* PC: logo, space, back */
+        .nav-left { position: absolute; left: 1rem; top: 50%; transform: translateY(-50%); z-index: 1001; display: flex; align-items: center; gap: 1rem; }
+        /* Soft pill, matching the menu bar */
+        .nav-back-pc {
+            display: flex; align-items: center; justify-content: center; gap: .35rem; min-width: 36px; height: 36px; padding: 0 .85rem;
+            text-decoration: none; white-space: nowrap; font: 700 .76rem var(--font-body); color: var(--ink);
+            border: 1px solid color-mix(in srgb, var(--ink) 18%, transparent); border-radius: 999px;
+            background: color-mix(in srgb, var(--bg) 55%, transparent);
             -webkit-backdrop-filter: blur(18px) saturate(170%); backdrop-filter: blur(18px) saturate(170%);
             transition: background .2s, color .2s, transform .2s;
         }
-        .nav-back-pc { position: absolute; left: 1rem; top: 50%; transform: translateY(-50%); padding: .45rem .95rem; z-index: 1001; }
-        .nav-back-pc:hover, .nav-back-mobile:hover { background: var(--ink); color: var(--bg); }
-        .nav-back-pc svg, .nav-back-mobile svg { width: 14px; height: 14px; transition: transform .25s; }
-        .nav-back-pc:hover svg, .nav-back-mobile:hover svg { transform: translateX(-3px); }
+        .nav-back-pc:hover { background: var(--primary); border-color: var(--primary); color: var(--on-primary); }
+        .nav-back-pc:active { transform: scale(.96); }
+        .nav-back-pc svg { width: 12px; height: 12px; transition: transform .25s; }
+        .nav-back-pc:hover svg { transform: translateX(-3px); }
+
+        /* Smaller PC screens: stop the menu overlapping the logo */
+        @media (min-width: 901px) and (max-width: 1200px) {
+            .floating-nav .nav-item { padding: .46rem .7rem; }
+            .floating-nav .nav-item svg { display: none; }
+        }
+        @media (min-width: 901px) and (max-width: 1040px) {
+            .nav-left .nav-back-pc { padding: 0; }
+            .nav-left .nav-back-pc span { display: none; }
+        }
 
         .nav-menu {
             display: flex; align-items: center; gap: .18rem; padding: .32rem .44rem; width: fit-content; margin: 0 auto;
@@ -92,7 +111,7 @@
             -webkit-backdrop-filter: blur(18px) saturate(170%); backdrop-filter: blur(18px) saturate(170%);
             border-bottom: 1px solid color-mix(in srgb, var(--ink) 15%, transparent);
         }
-        .nav-back-mobile { justify-self: start; padding: .36rem .8rem; }
+        .mobile-nav-bar .nav-logo { justify-self: start; }
         .mobile-menu-btn { display: none; background: transparent; border: 0; cursor: pointer; padding: .5rem; border-radius: 8px; color: var(--ink); justify-self: center; }
         .mobile-menu-btn:hover { background: var(--primary); color: var(--on-primary); }
         .mobile-menu-btn .close-icon { display: none; }
@@ -101,7 +120,7 @@
 
         @media (max-width: 900px) {
             .floating-nav { justify-content: flex-start; padding: 0; top: 0; }
-            .nav-back-pc { display: none; }
+            .nav-left { display: none; }
             .mobile-nav-bar { display: grid; }
             .mobile-menu-btn { display: flex; align-items: center; justify-content: center; }
             .mobile-menu-btn svg { width: 25px; height: 25px; }
@@ -138,18 +157,9 @@
             background: linear-gradient(90deg, var(--primary) 0, color-mix(in srgb, var(--primary) 35%, var(--ink)) 6%, var(--ink) 22%, var(--ink));
         }
         @keyframes draw { from { transform: scaleX(0); } }
-.section-subtitle {
-    color: var(--muted);
-    max-width: 100%;
-    font-size: 1.02rem;
-    margin-bottom: 2.4rem;
-}
+        .section-subtitle { color: var(--muted); max-width: 100%; font-size: 1.02rem; margin-bottom: 2.4rem; }
+        @media (min-width: 900px) { .section-subtitle { white-space: nowrap; } }
 
-@media (min-width: 900px) {
-    .section-subtitle {
-        white-space: nowrap;
-    }
-}
         /* ═══ Grid and cards ═══ */
         .projects-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; }
         @media (min-width: 1025px) { .projects-grid.center-single .project-card { grid-column: 2 / 3; } }
@@ -219,80 +229,82 @@
             .btn { font-size: .8rem; padding: .42rem .9rem; }
         }
         @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; } }
-    /* ===== UI update ===== */
-:root { --card-r: 24px; --spring: cubic-bezier(.34,1.45,.5,1); }
 
-/* ---------- Rounded cards ---------- */
-.project-card, .no-results { border-radius: var(--card-r); }
-.card-content { padding: 1.1rem 1.25rem 1.2rem; }
+        /* ===== UI update ===== */
+        :root { --card-r: 24px; --spring: cubic-bezier(.34,1.45,.5,1); }
 
-/* ---------- Pill navbar ---------- */
-.nav-menu, .nav-item, .mobile-menu-btn { border-radius: 999px; }@media (max-width: 900px) {
-    .floating-nav { padding-top: env(safe-area-inset-top, 0px); }
-    .mobile-nav-bar {
-        margin: .6rem .75rem 0; padding: .45rem .6rem; border-radius: 999px;
-        border: 1px solid color-mix(in srgb, var(--ink) 18%, transparent);
-    }
-    .nav-menu { right: .75rem; margin-top: .4rem; border-radius: var(--card-r); }
-}
+        /* ---------- Rounded cards ---------- */
+        .project-card, .no-results { border-radius: var(--card-r); }
+        .card-content { padding: 1.1rem 1.25rem 1.2rem; }
 
-/* ---------- Sun/moon switch ---------- */
-:root body .theme-toggle {
-    width: 4.25rem; height: 2.25rem; padding: 0; border-radius: 999px;
-    background: var(--surface); border: 1px solid var(--line);
-    box-shadow: inset 0 3px 7px rgba(0,0,0,.22), 0 6px 18px -10px rgba(0,0,0,.5);
-    transition: opacity .3s, transform .3s var(--spring);
-}
-:root body .theme-toggle:hover { transform: translateY(-1px); }
-:root body .theme-toggle:active { transform: scale(.94); }
-:root body .theme-toggle.scroll-hidden { opacity: 0; transform: scale(.5); }
-.theme-toggle::before {
-    content: ''; position: absolute; top: 3px; left: 3px;
-    width: calc(2.25rem - 8px); height: calc(2.25rem - 8px); border-radius: 50%;
-    background: var(--primary);
-    box-shadow: inset 0 2px 2px rgba(255,255,255,.45), inset 0 -3px 4px rgba(0,0,0,.22), 0 3px 7px rgba(0,0,0,.3);
-    transition: translate .45s var(--spring), width .2s;
-}
-.theme-toggle:active::before { width: 2rem; }
-body.dark-theme .theme-toggle::before { translate: 2rem 0; }
-body.dark-theme .theme-toggle:active::before { translate: 1.75rem 0; }
-:root body .theme-toggle > :is(.sun-icon, .moon-icon) {
-    display: block; position: absolute; top: calc(50% - 8px); left: calc(1.125rem - 9px);
-    width: 16px; height: 16px; color: #0a0a0a;
-    transition: translate .45s var(--spring), transform .45s var(--spring), opacity .25s;
-}
-:root body .theme-toggle > .sun-icon, :root body .theme-toggle:hover > .sun-icon { opacity: 1; transform: none; }
-:root body .theme-toggle > .moon-icon, :root body .theme-toggle:hover > .moon-icon { opacity: 0; transform: rotate(-120deg) scale(.3); }
-:root body.dark-theme .theme-toggle > :is(.sun-icon, .moon-icon) { translate: 2rem 0; }
-:root body.dark-theme .theme-toggle > .sun-icon { opacity: 0; transform: rotate(120deg) scale(.3); }
-:root body.dark-theme .theme-toggle > .moon-icon { opacity: 1; transform: none; }
-@media (max-width: 900px) {
-    :root body .theme-toggle { top: calc(env(safe-area-inset-top, 0px) + 1.28rem); right: 1.35rem; }
-}
+        /* ---------- Pill navbar ---------- */
+        .nav-menu, .nav-item, .mobile-menu-btn { border-radius: 999px; }
+        @media (max-width: 900px) {
+            .floating-nav { padding-top: env(safe-area-inset-top, 0px); }
+            .mobile-nav-bar {
+                margin: .6rem .75rem 0; padding: .45rem .6rem; border-radius: 999px;
+                border: 1px solid color-mix(in srgb, var(--ink) 18%, transparent);
+            }
+            .nav-menu { right: .75rem; margin-top: .4rem; border-radius: var(--card-r); }
+        }
 
-/* Peek toward the other mode on hover */
-@media (hover: hover) {
-    body:not(.dark-theme) .theme-toggle:hover:not(:active)::before { translate: .2rem 0; }
-    body.dark-theme .theme-toggle:hover:not(:active)::before { translate: 1.8rem 0; }
-    :root body:not(.dark-theme) .theme-toggle:hover:not(:active) > :is(.sun-icon, .moon-icon) { translate: .2rem 0; }
-    :root body.dark-theme .theme-toggle:hover:not(:active) > :is(.sun-icon, .moon-icon) { translate: 1.8rem 0; }
-}
+        /* ---------- Sun/moon switch ---------- */
+        :root body .theme-toggle {
+            width: 4.25rem; height: 2.25rem; padding: 0; border-radius: 999px;
+            background: var(--surface); border: 1px solid var(--line);
+            box-shadow: inset 0 3px 7px rgba(0,0,0,.22), 0 6px 18px -10px rgba(0,0,0,.5);
+            transition: opacity .3s, transform .3s var(--spring);
+        }
+        :root body .theme-toggle:hover { transform: translateY(-1px); }
+        :root body .theme-toggle:active { transform: scale(.94); }
+        :root body .theme-toggle.scroll-hidden { opacity: 0; transform: scale(.5); }
+        .theme-toggle::before {
+            content: ''; position: absolute; top: 3px; left: 3px;
+            width: calc(2.25rem - 8px); height: calc(2.25rem - 8px); border-radius: 50%;
+            background: var(--primary);
+            box-shadow: inset 0 2px 2px rgba(255,255,255,.45), inset 0 -3px 4px rgba(0,0,0,.22), 0 3px 7px rgba(0,0,0,.3);
+            transition: translate .45s var(--spring), width .2s;
+        }
+        .theme-toggle:active::before { width: 2rem; }
+        body.dark-theme .theme-toggle::before { translate: 2rem 0; }
+        body.dark-theme .theme-toggle:active::before { translate: 1.75rem 0; }
+        :root body .theme-toggle > :is(.sun-icon, .moon-icon) {
+            display: block; position: absolute; top: calc(50% - 8px); left: calc(1.125rem - 9px);
+            width: 16px; height: 16px; color: #0a0a0a;
+            transition: translate .45s var(--spring), transform .45s var(--spring), opacity .25s;
+        }
+        :root body .theme-toggle > .sun-icon, :root body .theme-toggle:hover > .sun-icon { opacity: 1; transform: none; }
+        :root body .theme-toggle > .moon-icon, :root body .theme-toggle:hover > .moon-icon { opacity: 0; transform: rotate(-120deg) scale(.3); }
+        :root body.dark-theme .theme-toggle > :is(.sun-icon, .moon-icon) { translate: 2rem 0; }
+        :root body.dark-theme .theme-toggle > .sun-icon { opacity: 0; transform: rotate(120deg) scale(.3); }
+        :root body.dark-theme .theme-toggle > .moon-icon { opacity: 1; transform: none; }
+        @media (max-width: 900px) {
+            :root body .theme-toggle { top: calc(env(safe-area-inset-top, 0px) + 1.28rem); right: 1.35rem; }
+        }
 
-/* ---------- Go to top ---------- */
-:root body .go-to-top {
-    width: 3rem; height: 3rem; padding: 0; border-radius: 50%;
-    display: grid; place-items: center;
-    background: var(--surface); border: 1px solid var(--line); box-shadow: none; color: var(--ink);
-    transition: transform .35s var(--ease), opacity .3s, background-color .2s, border-color .2s, color .2s;
-}
-:root body .go-to-top.visible:hover { transform: none; }
-.go-to-top svg { width: 20px; height: 20px; }
-@media (hover: hover) {
-    :root body .go-to-top:hover { background: var(--primary); border-color: var(--primary); color: #0a0a0a; }
-}
-@media (max-width: 600px) {
-    :root body .go-to-top { right: 1rem; bottom: calc(1rem + env(safe-area-inset-bottom, 0px)); }
-}
+        /* Peek toward the other mode on hover */
+        @media (hover: hover) {
+            body:not(.dark-theme) .theme-toggle:hover:not(:active)::before { translate: .2rem 0; }
+            body.dark-theme .theme-toggle:hover:not(:active)::before { translate: 1.8rem 0; }
+            :root body:not(.dark-theme) .theme-toggle:hover:not(:active) > :is(.sun-icon, .moon-icon) { translate: .2rem 0; }
+            :root body.dark-theme .theme-toggle:hover:not(:active) > :is(.sun-icon, .moon-icon) { translate: 1.8rem 0; }
+        }
+
+        /* ---------- Go to top ---------- */
+        :root body .go-to-top {
+            width: 3rem; height: 3rem; padding: 0; border-radius: 50%;
+            display: grid; place-items: center;
+            background: var(--surface); border: 1px solid var(--line); box-shadow: none; color: var(--ink);
+            transition: transform .35s var(--ease), opacity .3s, background-color .2s, border-color .2s, color .2s;
+        }
+        :root body .go-to-top.visible:hover { transform: none; }
+        .go-to-top svg { width: 20px; height: 20px; }
+        @media (hover: hover) {
+            :root body .go-to-top:hover { background: var(--primary); border-color: var(--primary); color: #0a0a0a; }
+        }
+        @media (max-width: 600px) {
+            :root body .go-to-top { right: 1rem; bottom: calc(1rem + env(safe-area-inset-bottom, 0px)); }
+        }
     </style>
 </head>
 <body>
@@ -301,15 +313,19 @@ body.dark-theme .theme-toggle:active::before { translate: 1.75rem 0; }
 
 <!-- Navigation -->
 <nav id="floating-nav" class="floating-nav">
-    <a href="https://swarup113.github.io/Portfolio/#projects" class="nav-back-pc">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"></polyline></svg>
-        <span>Back</span>
-    </a>
+    <div class="nav-left">
+        <a href="https://swarup113.github.io/Portfolio/" class="nav-logo" aria-label="Home">
+            <img class="theme-logo" src="https://i.postimg.cc/wjXyr9kq/logo-dark.png" alt="Swarup Dewanjee logo">
+        </a>
+        <a href="https://swarup113.github.io/Portfolio/#projects" class="nav-back-pc" aria-label="Back to portfolio">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"></polyline></svg>
+            <span>Back</span>
+        </a>
+    </div>
 
     <div class="mobile-nav-bar">
-        <a href="https://swarup113.github.io/Portfolio/#projects" class="nav-back-mobile">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"></polyline></svg>
-            Back
+        <a href="https://swarup113.github.io/Portfolio/" class="nav-logo" aria-label="Home">
+            <img class="theme-logo" src="https://i.postimg.cc/wjXyr9kq/logo-dark.png" alt="Swarup Dewanjee logo">
         </a>
         <button class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Toggle navigation" aria-expanded="false">
             <svg class="menu-icon" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="3" y1="7" x2="21" y2="7"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="17" x2="21" y2="17"></line></svg>
@@ -482,10 +498,18 @@ document.addEventListener('click', e => { if (navMenu.classList.contains('active
 window.addEventListener('resize', () => { if (window.innerWidth > 900) closeMobileMenu(); });
 
 /* ── Theme (shares the "theme" setting with the main site; dark by default) ── */
+const lightLogo = 'https://i.postimg.cc/V6GbF4WT/logo.png';
+const darkLogo  = 'https://i.postimg.cc/wjXyr9kq/logo-dark.png';
+function applyLogo() {
+    const src = document.body.classList.contains('dark-theme') ? darkLogo : lightLogo;
+    document.querySelectorAll('.theme-logo').forEach(img => { img.src = src; });
+}
+applyLogo();
 themeToggle.addEventListener('click', () => {
     const dark = !document.body.classList.contains('dark-theme');
     document.body.classList.toggle('dark-theme', dark);
     localStorage.setItem('theme', dark ? 'dark' : 'light');
+    applyLogo();
 });
 
 /* ── Scroll: hide nav on the way down, show on the way up, progress line ── */
